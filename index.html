@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RHAP — Daniel Mosimann · 2 Wochen · 15.06–28.06 · U21</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#0e0f11;--surface:#16181c;--border:#2a2d35;
+    --accent:#d4f53c;--accent2:#3cffa0;--accent3:#ff6b35;--accent4:#38bdf8;--accent5:#c084fc;
+    --text:#e8eaed;--muted:#6b7280;
+    --heading:'Bebas Neue',sans-serif;--body:'DM Sans',sans-serif;
+  }
+  body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:14px;line-height:1.5;min-height:100vh}
+  .hero{background:linear-gradient(135deg,#0d0f1a 0%,#151a28 60%,#0e0f11 100%);border-bottom:1px solid var(--border);padding:28px 24px 22px;position:relative;overflow:hidden}
+  .hero::after{content:'';position:absolute;bottom:-60px;right:-60px;width:220px;height:220px;background:radial-gradient(circle,rgba(212,245,60,0.06) 0%,transparent 65%);pointer-events:none}
+  .tag{display:inline-flex;align-items:center;background:rgba(212,245,60,0.1);color:var(--accent);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin-bottom:10px}
+  .hero h1{font-family:var(--heading);font-size:clamp(30px,7vw,48px);line-height:.92;letter-spacing:.02em;color:#fff;margin-bottom:6px}
+  .hero h1 span{color:var(--accent)}
+  .hero-sub{font-size:12px;color:var(--muted);margin-bottom:12px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:7px}
+  .hero-pill{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:5px;padding:3px 9px}
+  .hero-pill b{color:var(--text)}
+  .dot{width:5px;height:5px;border-radius:50%;background:var(--accent)}
+  .container{padding:18px 16px;max-width:720px;margin:0 auto}
+
+  .week-tabs{display:flex;gap:5px;margin-bottom:16px;overflow-x:auto;padding-bottom:4px}
+  .week-tab{flex-shrink:0;background:var(--surface);border:1px solid var(--border);color:var(--muted);font-family:var(--body);font-size:11px;font-weight:700;padding:8px 12px;border-radius:8px;cursor:pointer;transition:all .15s;text-transform:uppercase;letter-spacing:.05em;text-align:center;min-width:90px}
+  .week-tab:hover{border-color:var(--accent);color:var(--accent)}
+  .week-tab.active{background:var(--accent);border-color:var(--accent);color:#0e0f11}
+  .week-tab .wk-dates{display:block;font-size:9px;font-weight:500;opacity:.75;margin-top:2px;letter-spacing:.02em;text-transform:none}
+
+  .week-prog{margin-bottom:16px}
+  .wp-top{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:5px}
+  .wp-bar{height:3px;background:var(--border);border-radius:2px}
+  .wp-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .4s ease}
+
+  .prep-banner{background:rgba(192,132,252,0.06);border:1px solid rgba(192,132,252,0.2);border-left:3px solid var(--accent5);border-radius:8px;padding:10px 14px;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .prep-banner-icon{font-size:18px;flex-shrink:0}
+  .prep-banner-text{font-size:12px;color:var(--muted);line-height:1.6}
+  .prep-banner-text b{color:var(--accent5)}
+
+  .legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .leg-item{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:3px 8px}
+  .leg-dot{width:7px;height:7px;border-radius:50%}
+
+  .day-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:16px}
+  .day-btn{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:10px 6px;cursor:pointer;transition:all .15s;text-align:center;position:relative;overflow:hidden}
+  .day-btn:hover{border-color:#3a3d45}
+  .day-btn.active{border-color:var(--accent);background:rgba(212,245,60,0.06)}
+  .day-btn.active::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent)}
+  .day-btn-label{font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:2px}
+  .day-btn-name{font-family:var(--heading);font-size:17px;line-height:1;color:var(--text);margin-bottom:4px}
+  .day-btn.active .day-btn-name{color:var(--accent)}
+  .day-btn-date{font-size:9px;color:var(--muted);margin-bottom:4px}
+  .day-btn-badge{display:inline-block;font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 6px;border-radius:4px}
+  .b-kraft{background:rgba(192,132,252,0.12);color:var(--accent5)}
+  .b-speed{background:rgba(212,245,60,0.12);color:var(--accent)}
+  .b-ausd{background:rgba(60,255,160,0.12);color:var(--accent2)}
+  .b-mob{background:rgba(255,255,255,0.06);color:var(--muted)}
+  .b-rsa{background:rgba(56,189,248,0.12);color:var(--accent4)}
+  .b-platz{background:rgba(255,107,53,0.12);color:var(--accent3)}
+  .b-off{background:rgba(107,114,128,0.12);color:var(--muted)}
+
+  .session-header-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 15px;margin-bottom:11px;display:flex;align-items:center;gap:13px}
+  .session-icon-big{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+  .si-kraft{background:rgba(192,132,252,0.1)}
+  .si-speed{background:rgba(212,245,60,0.1)}
+  .si-ausd{background:rgba(60,255,160,0.1)}
+  .si-mob{background:rgba(255,255,255,0.05)}
+  .si-rsa{background:rgba(56,189,248,0.1)}
+  .si-platz{background:rgba(255,107,53,0.1)}
+  .si-off{background:rgba(107,114,128,0.1)}
+  .session-title-block h2{font-family:var(--heading);font-size:19px;letter-spacing:.03em;line-height:1.1}
+  .session-title-block p{font-size:11px;color:var(--muted);margin-top:2px}
+  .session-stats{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+  .stat-chip{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:5px;padding:3px 8px;font-size:11px}
+  .stat-chip span{color:var(--muted)}
+  .stat-chip b{color:var(--text)}
+  .topup-note{background:rgba(212,245,60,0.05);border:1px solid rgba(212,245,60,0.18);border-left:3px solid var(--accent);border-radius:7px;padding:8px 12px;margin-bottom:12px;font-size:12px;color:var(--muted);line-height:1.6}
+  .topup-note b{color:var(--accent)}
+
+  .blocks{display:flex;flex-direction:column;gap:7px}
+  .block-card{background:var(--surface);border:1px solid var(--border);border-radius:9px;overflow:hidden}
+  .block-header{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;cursor:pointer}
+  .block-header-left{display:flex;align-items:center;gap:9px}
+  .block-num{font-family:var(--heading);font-size:18px;color:var(--accent);opacity:.3;line-height:1;min-width:18px}
+  .block-info h4{font-size:13px;font-weight:600}
+  .block-info p{font-size:11px;color:var(--muted);margin-top:1px}
+  .block-right{display:flex;align-items:center;gap:6px}
+  .type-tag{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:2px 7px;border-radius:4px}
+  .tt-kraft{background:rgba(192,132,252,0.12);color:var(--accent5)}
+  .tt-speed{background:rgba(212,245,60,0.12);color:var(--accent)}
+  .tt-ausd{background:rgba(60,255,160,0.12);color:var(--accent2)}
+  .tt-mob{background:rgba(255,255,255,0.06);color:var(--muted)}
+  .tt-rsa{background:rgba(56,189,248,0.12);color:var(--accent4)}
+  .tt-platz{background:rgba(255,107,53,0.12);color:var(--accent3)}
+  .chevron{color:var(--muted);font-size:10px;transition:transform .2s}
+  .block-card.open .chevron{transform:rotate(180deg)}
+  .block-body{display:none;border-top:1px solid var(--border);padding:11px 13px}
+  .block-card.open .block-body{display:block}
+  .block-goal{font-size:12px;color:var(--muted);padding-left:9px;border-left:2px solid var(--accent);margin-bottom:10px;line-height:1.6}
+
+  .drills{display:flex;flex-direction:column;gap:5px}
+  .drill{background:rgba(255,255,255,0.025);border:1px solid var(--border);border-radius:6px;padding:8px 11px}
+  .drill.d-kraft{border-left:2px solid var(--accent5)}
+  .drill.d-speed{border-left:2px solid var(--accent)}
+  .drill.d-ausd{border-left:2px solid var(--accent2)}
+  .drill.d-rsa{border-left:2px solid var(--accent4)}
+  .drill.d-platz{border-left:2px solid var(--accent3)}
+  .drill-name{font-size:13px;font-weight:500;margin-bottom:2px}
+  .drill-detail{font-size:11px;color:var(--muted)}
+  .drill-cue{margin-top:4px;font-size:11px;color:var(--accent);font-style:italic}
+
+  .sets-table{width:100%;border-collapse:collapse;margin-top:7px;font-size:12px}
+  .sets-table th{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:5px 7px;text-align:left;border-bottom:1px solid var(--border)}
+  .sets-table td{padding:6px 7px;border-bottom:1px solid rgba(42,45,53,0.5)}
+  .sets-table tr:last-child td{border-bottom:none}
+  .note-box{background:rgba(212,245,60,0.04);border:1px solid rgba(212,245,60,0.12);border-radius:6px;padding:8px 11px;font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6}
+  .note-box b{color:var(--accent)}
+
+  .params-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:10px}
+  .param-box{background:rgba(192,132,252,0.06);border:1px solid rgba(192,132,252,0.15);border-radius:6px;padding:6px 7px;text-align:center}
+  .param-box.speed-box{background:rgba(212,245,60,0.06);border-color:rgba(212,245,60,0.15)}
+  .param-box.rsa-box{background:rgba(56,189,248,0.06);border-color:rgba(56,189,248,0.15)}
+  .param-label{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+  .param-val{font-family:var(--heading);font-size:15px;color:var(--accent5);line-height:1}
+  .param-val.speed-val{color:var(--accent)}
+  .param-val.rsa-val{color:var(--accent4)}
+
+  .si-off{background:rgba(107,114,128,0.1)}
+  .footer{border-top:1px solid var(--border);margin-top:28px;padding:13px 16px;text-align:center}
+  .footer p{font-size:11px;color:var(--muted)}
+  .footer span{color:var(--accent);font-weight:600}
+
+  .tt-shuttle{background:rgba(212,245,60,0.12);color:var(--accent)}
+  .drill.d-shuttle{border-left:2px solid var(--accent)}
+
+  .fiveten-wrap{background:rgba(255,107,53,0.04);border:1px solid rgba(255,107,53,0.15);border-radius:7px;padding:10px 12px;margin:8px 0}
+  .fiveten-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--accent3);margin-bottom:8px}
+  .fiveten-seq{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .ft-block{background:rgba(255,107,53,0.08);border:1px solid rgba(255,107,53,0.2);border-radius:5px;padding:5px 9px;text-align:center}
+  .ft-dist{font-family:var(--heading);font-size:16px;color:var(--accent3);line-height:1}
+  .ft-dir{font-size:9px;color:var(--muted)}
+  .ft-arrow{color:rgba(255,107,53,0.4);font-size:13px}
+  .ft-total{font-size:11px;color:var(--accent3);margin-top:6px}
+
+  .hsr-params{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:10px}
+  .hsr-p{background:rgba(56,189,248,0.06);border:1px solid rgba(56,189,248,0.15);border-radius:6px;padding:6px 7px;text-align:center}
+  .hsr-p-label{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+  .hsr-p-val{font-family:var(--heading);font-size:15px;color:var(--accent4);line-height:1}
+
+  .prog-shuttle-wrap{background:rgba(56,189,248,0.04);border:1px solid rgba(56,189,248,0.18);border-radius:8px;padding:12px 14px;margin:8px 0}
+  .prog-shuttle-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--accent4);margin-bottom:10px}
+  .psr-timing{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .psr-time{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:5px;padding:4px 10px;font-size:11px}
+  .psr-time span{color:var(--muted)}
+  .psr-time b{color:var(--text)}
+
+  .tlauf-wrap{background:rgba(212,245,60,0.03);border:1px solid rgba(212,245,60,0.14);border-radius:7px;padding:10px 12px;margin:8px 0}
+  .tlauf-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);margin-bottom:8px}
+  .tlauf-seq{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .tl-block{background:rgba(212,245,60,0.08);border:1px solid rgba(212,245,60,0.2);border-radius:5px;padding:5px 9px;text-align:center}
+  .tl-dist{font-family:var(--heading);font-size:16px;color:var(--accent);line-height:1}
+  .tl-dir{font-size:9px;color:var(--muted)}
+  .tl-arrow{color:rgba(212,245,60,0.4);font-size:13px}
+  .tl-total{font-size:11px;color:var(--accent);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="tag">RH Applied Performance</div>
+  <h1>DANIEL MOSIMANN<br><span>2 WOCHEN</span></h1>
+  <div class="hero-sub">Athletikprogramm · U21 · Explosivität, Antritte & Ausdauer · Off-Season Finalblock vor Vorbereitungsphase</div>
+  <div class="hero-meta">
+    <div class="hero-pill"><div class="dot"></div><b>15.06 – 28.06.2025</b></div>
+    <div class="hero-pill"><div class="dot"></div>Mo: Kontrast UKK + Platz-Einheit (beide Wochen)</div>
+    <div class="hero-pill"><div class="dot"></div>Di: Speed — Antritte / Lange Acc. + Top Speed</div>
+    <div class="hero-pill"><div class="dot"></div>Mi: Pyramide + HSR Box-to-Box / RSA</div>
+    <div class="hero-pill"><div class="dot"></div>Sa W1: Peak-Platz + GL→GL · Sa+So W2: OFF</div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="week-tabs">
+    <div class="week-tab active" onclick="setWeek(1)">WOCHE 1<span class="wk-dates">15 – 21.06</span></div>
+    <div class="week-tab" onclick="setWeek(2)">WOCHE 2<span class="wk-dates">22 – 28.06</span></div>
+  </div>
+
+  <div class="week-prog">
+    <div class="wp-top"><span>Belastungsprogression</span><span id="prog-label">Woche 1 — Lockerer Aufbau</span></div>
+    <div class="wp-bar"><div class="wp-fill" id="prog-fill" style="width:40%"></div></div>
+  </div>
+
+  <div class="prep-banner">
+    <div class="prep-banner-icon">🔜</div>
+    <div class="prep-banner-text"><b>30.06 Start Vorbereitungsphase im Team.</b> Woche 1 baut Bewegungsqualität und aerobe Basis auf. Woche 2 bringt maximale Explosivität, RSA und Speed-Ausdauer — damit Daniel von Tag 1 leistungsfähig ist.</div>
+  </div>
+
+  <div class="legend">
+    <div class="leg-item"><div class="leg-dot" style="background:var(--accent5)"></div>Kraft / Plyometrie</div>
+    <div class="leg-item"><div class="leg-dot" style="background:var(--accent)"></div>Speed / Antritt</div>
+    <div class="leg-item"><div class="leg-dot" style="background:var(--accent2)"></div>Ausdauer / HIIT</div>
+    <div class="leg-item"><div class="leg-dot" style="background:var(--accent4)"></div>RSA</div>
+    <div class="leg-item"><div class="leg-dot" style="background:var(--accent3)"></div>Platz-Einheit</div>
+    <div class="leg-item"><div class="leg-dot" style="background:var(--muted)"></div>Mobility / Regen</div>
+  </div>
+
+  <div class="day-strip" id="day-strip"></div>
+  <div id="session-container"></div>
+
+  <div class="footer"><p><span>RH Applied Performance GmbH</span> · Raphael Hügli MSc · rhappliedperformance.ch</p></div>
+</div>
+
+<script>
+function kraftParamsHTML(label, sets, reps, note) {
+  return `<div class="params-grid">
+    <div class="param-box"><div class="param-label">Sätze</div><div class="param-val">${sets}</div></div>
+    <div class="param-box"><div class="param-label">Wdh.</div><div class="param-val">${reps}</div></div>
+    <div class="param-box"><div class="param-label">Typ</div><div class="param-val" style="font-size:11px">${label}</div></div>
+    <div class="param-box"><div class="param-label">Pause</div><div class="param-val" style="font-size:11px">${note}</div></div>
+  </div>`;
+}
+
+function sprintParamsHTML(dist, reps, pause, int) {
+  return `<div class="params-grid">
+    <div class="param-box speed-box"><div class="param-label">Distanz</div><div class="param-val speed-val">${dist}</div></div>
+    <div class="param-box speed-box"><div class="param-label">Wdh.</div><div class="param-val speed-val">${reps}</div></div>
+    <div class="param-box speed-box"><div class="param-label">Pause</div><div class="param-val speed-val" style="font-size:11px">${pause}</div></div>
+    <div class="param-box speed-box"><div class="param-label">Int.</div><div class="param-val speed-val" style="font-size:11px">${int}</div></div>
+  </div>`;
+}
+
+function rsaParamsHTML(sets, sprints, dist, pause, serienpause) {
+  return `<div class="params-grid">
+    <div class="param-box rsa-box"><div class="param-label">Serien</div><div class="param-val rsa-val">${sets}</div></div>
+    <div class="param-box rsa-box"><div class="param-label">Sprints</div><div class="param-val rsa-val">${sprints}</div></div>
+    <div class="param-box rsa-box"><div class="param-label">Distanz</div><div class="param-val rsa-val">${dist}</div></div>
+    <div class="param-box rsa-box"><div class="param-label">Pause</div><div class="param-val rsa-val" style="font-size:11px">${pause}</div></div>
+  </div><div style="font-size:11px;color:var(--accent4);margin-bottom:9px">Serienpause: ${serienpause}</div>`;
+}
+
+function progShuttleHTML(reps, note) {
+  return `<div class="prog-shuttle-wrap">
+    <div class="prog-shuttle-title">📐 Progressive Shuttle Run — 1 Wdh. = Stufe 1+2+3</div>
+    <svg width="100%" viewBox="0 0 660 430" style="display:block;margin-bottom:8px">
+      <defs>
+        <marker id="psarrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+      <rect x="40" y="15" width="300" height="395" rx="4" fill="#2d6e2d"/>
+      <rect x="40" y="15" width="300" height="38" fill="#317531"/>
+      <rect x="40" y="91" width="300" height="38" fill="#317531"/>
+      <rect x="40" y="167" width="300" height="38" fill="#317531"/>
+      <rect x="40" y="243" width="300" height="38" fill="#317531"/>
+      <rect x="40" y="319" width="300" height="38" fill="#317531"/>
+      <rect x="40" y="15" width="300" height="395" rx="4" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+      <line x1="40" y1="390" x2="340" y2="390" stroke="white" stroke-width="2.5"/>
+      <line x1="40" y1="338" x2="340" y2="338" stroke="rgba(255,255,255,0.4)" stroke-width="1" stroke-dasharray="5 4"/>
+      <line x1="40" y1="233" x2="340" y2="233" stroke="white" stroke-width="2"/>
+      <line x1="66" y1="233" x2="66" y2="390" stroke="white" stroke-width="1.5"/>
+      <line x1="314" y1="233" x2="314" y2="390" stroke="white" stroke-width="1.5"/>
+      <path d="M66 282 Q190 256 314 282" fill="none" stroke="white" stroke-width="1.5"/>
+      <line x1="40" y1="108" x2="340" y2="108" stroke="white" stroke-width="2"/>
+      <circle cx="190" cy="108" r="34" fill="none" stroke="white" stroke-width="1.5"/>
+      <circle cx="190" cy="108" r="3" fill="white"/>
+      <rect x="146" y="7" width="88" height="14" rx="2" fill="none" stroke="white" stroke-width="1.5"/>
+      <text font-family="sans-serif" font-size="11" x="32" y="394" text-anchor="end" fill="rgba(255,255,255,0.95)">Grundlinie</text>
+      <text font-family="sans-serif" font-size="11" x="32" y="342" text-anchor="end" fill="rgba(255,255,255,0.7)">5m</text>
+      <text font-family="sans-serif" font-size="11" x="32" y="237" text-anchor="end" fill="rgba(255,255,255,0.95)">16m</text>
+      <text font-family="sans-serif" font-size="11" x="32" y="112" text-anchor="end" fill="rgba(255,255,255,0.95)">Mitte</text>
+      <rect x="156" y="395" width="44" height="13" rx="3" fill="rgba(255,255,255,0.18)"/>
+      <text font-family="sans-serif" font-size="10" x="178" y="405" text-anchor="middle" fill="white">START</text>
+      <line x1="148" y1="386" x2="148" y2="342" stroke="#facc15" stroke-width="2.5" marker-end="url(#psarrow)"/>
+      <line x1="160" y1="342" x2="160" y2="386" stroke="#facc15" stroke-width="2.5" marker-end="url(#psarrow)" opacity="0.75"/>
+      <path d="M160 389 Q170 400 180 389" fill="none" stroke="#fb923c" stroke-width="1.5" opacity="0.7"/>
+      <line x1="180" y1="386" x2="180" y2="237" stroke="#fb923c" stroke-width="2.5" marker-end="url(#psarrow)"/>
+      <line x1="192" y1="237" x2="192" y2="386" stroke="#fb923c" stroke-width="2.5" marker-end="url(#psarrow)" opacity="0.75"/>
+      <path d="M192 389 Q202 400 212 389" fill="none" stroke="#f87171" stroke-width="1.5" opacity="0.7"/>
+      <line x1="212" y1="386" x2="212" y2="114" stroke="#f87171" stroke-width="2.5" marker-end="url(#psarrow)"/>
+      <line x1="224" y1="114" x2="224" y2="237" stroke="#f87171" stroke-width="2.5" marker-end="url(#psarrow)" opacity="0.85"/>
+      <line x1="224" y1="239" x2="224" y2="384" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#psarrow)" opacity="0.85"/>
+      <rect x="236" y="355" width="38" height="14" rx="2" fill="rgba(250,204,21,0.2)"/>
+      <text font-family="sans-serif" font-size="10" x="255" y="365" text-anchor="middle" fill="#facc15">① 5m</text>
+      <rect x="236" y="290" width="44" height="14" rx="2" fill="rgba(251,146,60,0.2)"/>
+      <text font-family="sans-serif" font-size="10" x="258" y="300" text-anchor="middle" fill="#fb923c">② 16m</text>
+      <rect x="236" y="158" width="54" height="14" rx="2" fill="rgba(248,113,113,0.2)"/>
+      <text font-family="sans-serif" font-size="10" x="263" y="168" text-anchor="middle" fill="#f87171">③ Mitte</text>
+      <rect x="234" y="296" width="62" height="26" rx="3" fill="rgba(239,68,68,0.12)"/>
+      <text font-family="sans-serif" font-size="10" x="265" y="308" text-anchor="middle" fill="#ef4444">locker</text>
+      <text font-family="sans-serif" font-size="10" x="265" y="320" text-anchor="middle" fill="#ef4444">traben ↓</text>
+      <rect x="358" y="15" width="292" height="248" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.15)" stroke-width="0.5"/>
+      <text font-family="sans-serif" font-size="12" font-weight="600" x="504" y="38" text-anchor="middle" fill="#e8eaed">1 Wdh. = Stufe ①+②+③</text>
+      <rect x="370" y="50" width="6" height="34" rx="2" fill="#facc15"/>
+      <text font-family="sans-serif" font-size="12" x="386" y="63" fill="#e8eaed">① GL → 5m → GL</text>
+      <text font-family="sans-serif" font-size="11" x="386" y="78" fill="#6b7280">sofort weiter ↓</text>
+      <rect x="370" y="92" width="6" height="34" rx="2" fill="#fb923c"/>
+      <text font-family="sans-serif" font-size="12" x="386" y="105" fill="#e8eaed">② GL → 16m → GL</text>
+      <text font-family="sans-serif" font-size="11" x="386" y="120" fill="#6b7280">sofort weiter ↓</text>
+      <rect x="370" y="134" width="6" height="34" rx="2" fill="#f87171"/>
+      <text font-family="sans-serif" font-size="12" x="386" y="147" fill="#e8eaed">③ GL → Mitte → 16m</text>
+      <text font-family="sans-serif" font-size="11" x="386" y="162" fill="#6b7280">bei 16m ankommen ↓</text>
+      <rect x="370" y="176" width="6" height="30" rx="2" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="3 2"/>
+      <text font-family="sans-serif" font-size="12" x="386" y="189" fill="#ef4444">locker zurücktraben GL</text>
+      <text font-family="sans-serif" font-size="13" font-weight="600" x="386" y="204" fill="#ef4444">35s Erholung</text>
+      <line x1="364" y1="272" x2="642" y2="272" stroke="rgba(255,255,255,0.15)" stroke-width="0.5"/>
+      <rect x="358" y="280" width="292" height="52" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.15)" stroke-width="0.5"/>
+      <text font-family="sans-serif" font-size="11" x="504" y="300" text-anchor="middle" fill="#6b7280">Zeitvorgabe Stufen ①+②+③</text>
+      <text font-family="sans-serif" font-size="16" font-weight="600" x="504" y="322" text-anchor="middle" fill="#e8eaed">25 Sekunden</text>
+      <rect x="358" y="346" width="292" height="60" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.15)" stroke-width="0.5"/>
+      <text font-family="sans-serif" font-size="11" x="504" y="366" text-anchor="middle" fill="#6b7280">Wiederholungen pro Session</text>
+      <text font-family="sans-serif" font-size="12" x="368" y="388" fill="#6b7280">W1 Sa: 3 Runden  ·  W2 Sa: 5 Runden</text>
+      <text font-family="sans-serif" font-size="12" x="368" y="402" fill="#6b7280">Progression: +2 Runden = +Volumen</text>
+    </svg>
+    <div class="psr-timing">
+      <div class="psr-time"><span>Wdh. diese Session: </span><b>${reps}</b></div>
+      <div class="psr-time"><span>Zeitvorgabe: </span><b>25s</b></div>
+      <div class="psr-time"><span>Erholung: </span><b>35s locker traben</b></div>
+    </div>
+    ${note ? `<div class="note-box" style="margin-top:8px">📌 ${note}</div>` : ''}
+  </div>`;
+}
+
+function fivetenHTML(reps, pause) {
+  return `<div class="fiveten-wrap">
+    <div class="fiveten-title">⚡ 5-10-5 Stop &amp; Go</div>
+    <div class="fiveten-seq">
+      <div class="ft-block"><div class="ft-dist">5m</div><div class="ft-dir">→ Stop</div></div>
+      <span class="ft-arrow">▶</span>
+      <div class="ft-block"><div class="ft-dist">10m</div><div class="ft-dir">← Stop</div></div>
+      <span class="ft-arrow">▶</span>
+      <div class="ft-block"><div class="ft-dist">5m</div><div class="ft-dir">→ Finish</div></div>
+    </div>
+    <div class="ft-total">${reps} · Pause: ${pause} · Total: 20m pro Wdh.</div>
+  </div>`;
+}
+
+function hsrHTML(on, off, pace, bouts, vol) {
+  return `<div class="hsr-params">
+    <div class="hsr-p"><div class="hsr-p-label">On</div><div class="hsr-p-val">${on}</div></div>
+    <div class="hsr-p"><div class="hsr-p-label">Off</div><div class="hsr-p-val">${off}</div></div>
+    <div class="hsr-p"><div class="hsr-p-label">Pace</div><div class="hsr-p-val">${pace}</div></div>
+    <div class="hsr-p"><div class="hsr-p-label">Bouts</div><div class="hsr-p-val">${bouts}</div></div>
+  </div><div style="font-size:11px;color:var(--accent4);margin-bottom:9px">Total HSR: ${vol}</div>`;
+}
+
+function tLaufHTML(reps, pause) {
+  return `<div class="tlauf-wrap">
+    <div class="tlauf-title">🔀 T-Lauf (T-Drill)</div>
+    <div class="tlauf-seq">
+      <div class="tl-block"><div class="tl-dist">10m</div><div class="tl-dir">↑ vor</div></div>
+      <span class="tl-arrow">▶</span>
+      <div class="tl-block"><div class="tl-dist">5m</div><div class="tl-dir">← links</div></div>
+      <span class="tl-arrow">▶</span>
+      <div class="tl-block"><div class="tl-dist">10m</div><div class="tl-dir">→ rechts</div></div>
+      <span class="tl-arrow">▶</span>
+      <div class="tl-block"><div class="tl-dist">5m</div><div class="tl-dir">← Mitte</div></div>
+      <span class="tl-arrow">▶</span>
+      <div class="tl-block"><div class="tl-dist">10m</div><div class="tl-dir">↓ zurück</div></div>
+    </div>
+    <div class="tl-total">${reps} · Pause: ${pause} · Total: ~36m pro Wdh. · vorwärts + seitwärts + rückwärts</div>
+  </div>`;
+}
+
+const WARMUP_STANDARD = `<div class="drills">
+  <div class="drill"><div class="drill-name">5–6 min lockeres Einlaufen</div><div class="drill-detail">Zone 1–2, Atemrhythmus finden</div></div>
+  <div class="drill"><div class="drill-name">Movement Prep</div><div class="drill-detail">World's Greatest Stretch 5x je · Lunge Reach 5x je · Cat/Cow 5x · Hamstring dynamisch 5x</div></div>
+  <div class="drill"><div class="drill-name">Aktivierung</div><div class="drill-detail">Glute Bridge bi-/unilateral 2×10 · Mini-Band Lateral Walk 2×12 · Leg Swing frontal + lateral 10×</div></div>
+  <div class="drill"><div class="drill-name">3× Build-up 30m bis 85–90%</div><div class="drill-detail">ZNS vorbereiten — letzter Build-up scharf</div></div>
+</div>`;
+
+const WARMUP_KRAFT = `<div class="drills">
+  <div class="drill"><div class="drill-name">5 min lockeres Einlaufen / Bike</div><div class="drill-detail">Puls aktivieren, Gelenke warm</div></div>
+  <div class="drill"><div class="drill-name">Movement Prep (10–12 min)</div><div class="drill-detail">BWS-Mobilisation 5x · Cat/Cow 5x · Lunge Reach 5x je · Hamstring dynamisch 5x · WGS 5x je</div></div>
+  <div class="drill d-kraft"><div class="drill-name">Pillar Prep / Rumpfaktivierung</div><div class="drill-detail">Shoulder Tap 2×12 · Glute Bridge unilateral 2×10 · Side Plank 2×20s je · Animal Walk 2×15 Schritte</div></div>
+  <div class="drill d-kraft"><div class="drill-name">Mini-Band Aktivierung</div><div class="drill-detail">Lateral Walk 2×12 je · Clamshell 2×12 je · Stance Abduction 10× je</div></div>
+</div>`;
+
+const WARMUP_PLATZ = `<div class="drills">
+  <div class="drill"><div class="drill-name">8 min lockeres Einlaufen auf Rasen</div><div class="drill-detail">Zone 1–2, ruhig anfangen</div></div>
+  <div class="drill"><div class="drill-name">Running ABC · je 2×20m</div><div class="drill-detail">A-March → A-Skip → B-Skip → Carioca → Laterals</div></div>
+  <div class="drill"><div class="drill-name">Aktivierung</div><div class="drill-detail">Glute Bridge unilateral 2×10/Seite · Leg Swing 10× · Hip 90/90 je 60s · Lateral Bounds 3×3</div></div>
+  <div class="drill d-platz"><div class="drill-name">Plyos multidirektional + 4× Build-up</div><div class="drill-detail">CMJ 3×3 · Lateral Bounds 3×3 · dann 4× Beschleunigung bis 95% — ZNS auf Vollbetrieb</div></div>
+</div>`;
+
+const DAYS_META = {
+  1: { mo:"15.06", di:"16.06", mi:"17.06", do:"18.06", fr:"19.06", sa:"20.06", so:"21.06" },
+  2: { mo:"22.06", di:"23.06", mi:"24.06", do:"25.06", fr:"26.06", sa:"27.06", so:"28.06" }
+};
+
+const SESSIONS = {
+  "1_mo": {
+    icon:"🏋️", iconCls:"si-kraft", title:"KONTRAST + PLATZ — EINSTIEG",
+    sub:"Vollständige Einheit · 15.06", dur:"75–85 min", int:"Moderat (RPE 6–7) + 95% Platz", focus:"Kontrasttraining UKK · dann Speed-Arbeit auf Platz",
+    note:"<b>Woche 1 Montag:</b> Kombinierte Einheit — erst Kontrasttraining im Gym (technischer Einstieg, RPE 6–7), dann direkt auf den Platz für Antritte und CoD. Gewichte moderat halten — Woche 1 ist Technik- und Orientierungswoche, nicht Maximalwoche.",
+    blocks:[
+      { num:"01", title:"Kraft Warm-up", sub:"15 min vollständig", tag:"tt-mob", tagLabel:"Warm-Up",
+        goal:"Gelenke, Rumpf und Glutes aktivieren bevor Last kommt.",
+        body: WARMUP_KRAFT },
+      { num:"02", title:"1a Back Squat → 1b Box Jump → 1c Hürdensprünge", sub:"3 Runden · a→b→c ohne lange Pause · Satzpause 2 min", tag:"tt-kraft", tagLabel:"Kontrast",
+        goal:"Vertikale Kraft → vertikale Explosivität → reaktive Steifigkeit. Back Squat potenziert die Sprünge durch PAP.",
+        body:`<table class="sets-table"><tr><th></th><th>Übung</th><th>Sätze</th><th>Wdh.</th><th>Pause</th></tr><tr><td>1a</td><td>Back Squat</td><td>3</td><td>5–6</td><td>→ sofort 1b</td></tr><tr><td>1b</td><td>Box Jump (max. Höhe)</td><td>3</td><td>3</td><td>→ sofort 1c</td></tr><tr><td>1c</td><td>Hürdensprünge (5 Hürden)</td><td>3</td><td>5 Sprünge</td><td>2 min</td></tr></table><div class="drills" style="margin-top:8px"><div class="drill d-kraft"><div class="drill-name">Sequenz: Squat ablegen → sofort Box Jump → sofort Hürden</div><div class="drill-detail">Max. 10–15s zwischen a, b und c · Hürden: reaktiv, minimale Bodenzeit, Armeinsatz</div><div class="drill-cue">💬 "Squat schwer und kontrolliert — dann sofort alles geben. Der Körper ist potenziert."</div></div></div>` },
+      { num:"03", title:"2a Hip Thrust → 2b Standweitsprung", sub:"3 Runden · a→b · Satzpause 2 min", tag:"tt-kraft", tagLabel:"Kontrast",
+        goal:"Horizontale Hüftextensionskraft → horizontale Explosivität. Direktester Transfer zum Sprint-Antritt.",
+        body:`<table class="sets-table"><tr><th></th><th>Übung</th><th>Sätze</th><th>Wdh.</th><th>Pause</th></tr><tr><td>2a</td><td>Hip Thrust (heavy)</td><td>3</td><td>6–8</td><td>→ sofort 2b</td></tr><tr><td>2b</td><td>Standweitsprung (max. Weite)</td><td>3</td><td>3</td><td>2 min</td></tr></table><div class="drills" style="margin-top:8px"><div class="drill d-kraft"><div class="drill-name">Hip Thrust: volle Hüftextension am Peak, kein Hyperextend LWS</div><div class="drill-detail">Standweitsprung: Armschwung einsetzen, Landung kontrolliert auf beiden Füssen</div><div class="drill-cue">💬 "Hüfte schiesst nach vorne — gleiches Muster wie der erste Sprintschritt."</div></div></div>` },
+      { num:"04", title:"3a Bulgarian Split Squat → 3b Einbeiniger Box Jump", sub:"3 Runden · je Bein · a→b · Satzpause 2 min", tag:"tt-kraft", tagLabel:"Kontrast",
+        goal:"Unilaterale Kraft → unilaterale Explosivität. Asymmetrie-Kontrolle + reaktive Einbein-Stabilität.",
+        body:`<table class="sets-table"><tr><th></th><th>Übung</th><th>Sätze</th><th>Wdh.</th><th>Pause</th></tr><tr><td>3a</td><td>Bulgarian Split Squat</td><td>3</td><td>6 je Bein</td><td>→ sofort 3b</td></tr><tr><td>3b</td><td>Einbeiniger Box Jump (mit Vorkontakt)</td><td>3</td><td>3 je Bein</td><td>2 min</td></tr></table><div class="drills" style="margin-top:8px"><div class="drill d-kraft"><div class="drill-name">BSS: hinteres Bein erhöht, Knie 90°, Rumpf aufrecht</div><div class="drill-detail">Box Jump einbeinig: kurzer Vorkontakt auf Boden → sofort explosiv auf Box</div><div class="drill-cue">💬 "Einbeinig trainieren = spielspezifischer Transfer. Jeder Antritt ist einbeinig."</div></div></div>` },
+      { num:"05", title:"4a Trap Bar Deadlift → 4b Sprungsequenz 2-1-1-2", sub:"3 Runden · Kraft → sofort Sprünge · Satzpause 2 min", tag:"tt-kraft", tagLabel:"Kontrast",
+        goal:"Posteriore Kette (Deadlift) → sofortige explosive Umsetzung in Sprungsequenz. 2-1-1-2 = Beidbeinig → Links → Rechts → Beidbeinig.",
+        body:`<table class="sets-table"><tr><th></th><th>Übung</th><th>Sätze</th><th>Wdh.</th><th>Pause</th></tr><tr><td>4a</td><td>Trap Bar Deadlift</td><td>3</td><td>5</td><td>→ sofort 4b</td></tr><tr><td>4b</td><td>Sprungsequenz 2-1-1-2</td><td>3</td><td>4 Sprünge</td><td>2 min</td></tr></table><div class="drills" style="margin-top:8px"><div class="drill d-kraft"><div class="drill-name">Sprungsequenz 2-1-1-2: Beidbeinig → Links → Rechts → Beidbeinig</div><div class="drill-detail">Box Jump oder vertikaler CMJ · jede Landung kontrolliert vor dem nächsten Sprung · kein Zwischenhüpfen</div><div class="drill-cue">💬 "Deadlift aktiviert die posteriore Kette — sofort in die Sprünge. Kein Innehalten."</div></div><div class="drill d-kraft"><div class="drill-name">Core-Abschluss (nach letzter Kraft-Runde)</div><div class="drill-detail">Pallof Press isometrisch 2×10 je · Medball Rotation an Wand 2×5 je</div></div></div>`,
+        note:"Woche 1 Kraft-Ziel: RPE 6–7. Technik-Eingewöhnung vor Woche 2 wo die Gewichte steigen." },
+      { num:"06", title:"Platz-Einheit: Antritte + CoD", sub:"auf dem Platz · direkt nach Kraft · 30–35 min", tag:"tt-platz", tagLabel:"Platz",
+        goal:"Transfer Kraft → Speed auf Rasen. Post-Kraft-Antritte trainieren genau das, was im Spiel passiert: Explosivität unter Vorermüdung.",
+        body: WARMUP_PLATZ.replace('8 min lockeres Einlaufen auf Rasen','5 min Auslockerung / Übergang vom Gym') + `<div class="drills" style="margin-top:8px"><div class="drill d-platz"><div class="drill-name">Antritte aus Stand: 3×3 (15m) · Pause 1:10</div><div class="drill-detail">Intensität 90–95% — nach Kraft-Einheit keine 100%, Qualität halten</div></div><div class="drill d-platz"><div class="drill-name">45° Cutting reaktiv auf Signal: 3×3 je Seite · Pause 1:10</div><div class="drill-detail">Antritt 10m → Richtungswechsel auf Handzeichen</div><div class="drill-cue">💬 "Gym gibt die Kraft — der Platz setzt sie um."</div></div><div class="drill d-platz"><div class="drill-name">Stop & Go: 3 Runden · 3×15m hin/zurück · 50s Pause</div><div class="drill-detail">Abschluss der Einheit — Qualität der Stops im Vordergrund</div></div></div>` }
+    ]
+  },
+  "1_di": {
+    icon:"⚡", iconCls:"si-speed", title:"SPEED — ANTRITT / BESCHLEUNIGUNG W1",
+    sub:"Vollständige Einheit · 16.06", dur:"45–50 min", int:"Moderat-Hoch (90–95%)", focus:"Erste Meter · 1. Schritt · Linear bis 20m",
+    note:"<b>Woche 1 Dienstag:</b> Speed-Tag. Noch nicht auf 100% — erster Sprintreiz nach Pause braucht einen Tag Vorlauf. Intensität 90–95%, nicht mehr. Technik und Qualität des ersten Schritts hat Priorität.",
+    blocks:[
+      { num:"01", title:"Speed Warm-up", sub:"15 min vollständig", tag:"tt-mob", tagLabel:"Warm-Up",
+        goal:"ZNS und neuromuskuläres System auf Sprintmodus bringen. Kein abgekürztes Warm-up vor Speed-Arbeit.",
+        body: WARMUP_STANDARD },
+      { num:"02", title:"Antritte — Kniend & Stehend", sub:"Kurzantritt bis 15m · 90–95%", tag:"tt-speed", tagLabel:"Antritt",
+        goal:"Erste Meter optimieren. Kraft nach vorne. Hüftextension im ersten Schritt. Pause-Verhältnis 1:10 einhalten — sonst trainieren wir Ausdauer.",
+        body: sprintParamsHTML("10–15m", "2–3×3", "1:10", "90–95%") + `<div class="drills"><div class="drill d-speed"><div class="drill-name">Kniend → Antritt: 2×3 (10m)</div><div class="drill-detail">Start aus dem Knie — Hüfte über Fuss, Vorwärtslehne, explosiver 1. Schritt</div><div class="drill-cue">💬 "Kraft nach vorne, nicht nach oben. Erster Schritt entscheidet."</div></div><div class="drill d-speed"><div class="drill-name">Stehend → Antritt: 3×3 (15m)</div><div class="drill-detail">Unterschiedliche Startpositionen — neutral, leicht vorverlegt, auf Signal</div><div class="drill-cue">💬 "Hüfte schiebt vor — Arme helfen."</div></div><div class="drill d-speed"><div class="drill-name">Liegend / reaktiv → Antritt: 2×3 (10m)</div><div class="drill-detail">Aus der Bauchlage aufstehen und sofort beschleunigen</div></div></div>`,
+        note:"Pause 1:10 ist nicht verhandelbar. 10m = ca. 1–2s → Pause ~15–20s. Qualität bricht ein = Einheit beenden." },
+      { num:"03", title:"Ausklang", sub:"Lockertraben + Dehnen", tag:"tt-mob", tagLabel:"Cool-down",
+        goal:"Nervensystem beruhigen. Muskulatur entladen.",
+        body:`<div class="drills"><div class="drill"><div class="drill-name">5 min lockeres Traben oder Gehen</div><div class="drill-detail">Zone 1 — kein Tempo</div></div><div class="drill"><div class="drill-name">Statisches Dehnen (8–10 min)</div><div class="drill-detail">Hüftbeuger 60s je · Hamstrings 60s je · Waden 45s je · Adduktoren 45s je</div></div></div>` }
+    ]
+  },
+  "1_mi": {
+    icon:"🫀", iconCls:"si-ausd", title:"PYRAMIDENLAUF + HSR",
+    sub:"Vollständige Einheit · 17.06", dur:"45–50 min", int:"Moderat (Zone 3 + HSR)", focus:"Aerobe Kapazität · Pyramide · High Speed Running",
+    note:"<b>Woche 1 Mittwoch:</b> Kein Dauerlauf — strukturierter aerober Reiz mit Pyramide und anschliessendem HSR. Pyramide 1-2-3-2-1 als kontrollierbarer Intensitätsverlauf. HSR danach unter leichter Vorermüdung.",
+    blocks:[
+      { num:"01", title:"Warm-up", sub:"12 min vollständig", tag:"tt-mob", tagLabel:"Warm-Up",
+        goal:"Progressive Aktivierung für aerobe Intensitätsarbeit.",
+        body:`<div class="drills"><div class="drill"><div class="drill-name">5 min lockeres Einlaufen</div><div class="drill-detail">Zone 1–2, ruhiger Einstieg</div></div><div class="drill"><div class="drill-name">Running ABC je 1×20m</div><div class="drill-detail">A-March → A-Skip → Carioca → Laterals</div></div><div class="drill d-ausd"><div class="drill-name">3× Build-up 30m @70/80/85%</div><div class="drill-detail">ZNS vorbereiten ohne zu verbrauchen</div></div></div>` },
+      { num:"02", title:"Pyramidenlauf 1-2-3-2-1", sub:"Zone 3 · 80–88% HFmax · 9 min Arbeit", tag:"tt-ausd", tagLabel:"Pyramide",
+        goal:"Aerobe Kapazität mit natürlichem Intensitätsverlauf. Sauber aufbauen und wieder runterkommen.",
+        body:`<div class="params-grid"><div class="param-box rsa-box"><div class="param-label">Stufen</div><div class="param-val rsa-val" style="font-size:13px">1-2-3-2-1</div></div><div class="param-box rsa-box"><div class="param-label">Peak</div><div class="param-val rsa-val">3 min</div></div><div class="param-box rsa-box"><div class="param-label">Pause</div><div class="param-val rsa-val" style="font-size:11px">60s aktiv</div></div><div class="param-box rsa-box"><div class="param-label">Total</div><div class="param-val rsa-val">9 min</div></div></div><div class="drills"><div class="drill d-ausd"><div class="drill-name">1 min → Pause 60s → 2 min → Pause 60s → 3 min → Pause 60s → 2 min → Pause 60s → 1 min</div><div class="drill-detail">Peak (3 min): 80–88% HFmax · man kann kaum noch sprechen</div><div class="drill-cue">💬 "Peak-Stufe gleichmässiges Tempo — nicht am Anfang überpacen."</div></div></div>`,
+        note:"W1 Baseline: RPE nach 3-min-Stufe notieren — direkter Vergleich mit W2 Mo (4 min Peak)." },
+      { num:"03", title:"HSR Block — 10 Bouts", sub:">19.7 km/h · 12s On / 20s Off · 2 Blöcke", tag:"tt-rsa", tagLabel:"HSR",
+        goal:"High Speed Running unter aerober Vorermüdung — spielrealistische Belastungssequenz.",
+        body: hsrHTML("12s","20s","&gt;19.7","10","~650m") + `<div class="drills"><div class="drill d-rsa"><div class="drill-name">Block A: 5 Bouts Box-to-Box · ~65m · 2 min Pause</div><div class="drill-detail">Von Grundlinie zu Grundlinie laufen · Bout endet wenn Box erreicht — sofort 20s Pause</div></div><div class="drill d-rsa"><div class="drill-name">Block B: 5 Bouts Box-to-Box · ~65m</div><div class="drill-detail">Selbe Pace wie Block A · kein Abfall · letzter Bout muss gleiche Qualität haben</div><div class="drill-cue">💬 "Nicht ansprinten — auf Pace kommen und halten."</div></div></div>`,
+        note:"~650m HSR Total. Lieber 9 saubere Bouts als 10 mit Qualitätseinbruch." },
+      { num:"04", title:"Mobility Cool-down", sub:"10 min", tag:"tt-mob", tagLabel:"Mobility",
+        goal:"Aktive Erholung einleiten nach Doppelbelastung.",
+        body:`<div class="drills"><div class="drill"><div class="drill-name">5 min lockeres Auslockerungstraben</div><div class="drill-detail">Zone 1 — Puls senken</div></div><div class="drill"><div class="drill-name">Statisches Dehnen (5 min)</div><div class="drill-detail">Hüftbeuger · Hamstrings · Waden · Adduktoren</div></div></div>` }
+    ]
+  },
+  "1_do": {
+    icon:"🧘", iconCls:"si-mob", title:"REGENERATION + MOBILITY",
+    sub:"Aktive Erholung · 18.06", dur:"30–40 min", int:"Sehr tief", focus:"Aktive Erholung · Beweglichkeit · Nervensystem",
+    note:"<b>Woche 1 Donnerstag:</b> Kein Trainingsstimulus. Nervensystem und Muskulatur für Freitag (HIIT) und Samstag (Platz) erholen. Foam Rolling, Dehnen, Atemarbeit.",
+    blocks:[
+      { num:"01", title:"Foam Rolling / Selbstmassage", sub:"15–20 min", tag:"tt-mob", tagLabel:"Regeneration",
+        goal:"Durchblutung erhöhen, lokale Spannung lösen. Kein Schmerz — Druck kontrollieren.",
+        body:`<div class="drills"><div class="drill"><div class="drill-name">Oberschenkel vorne (Quad) · 60–90s je Seite</div><div class="drill-detail">Langsam rollen · bei Hotspot 20–30s halten</div></div><div class="drill"><div class="drill-name">Oberschenkel hinten (Hamstrings) · 60s je</div><div class="drill-detail">Fuss am Boden abstützen für Druck</div></div><div class="drill"><div class="drill-name">Gesäss (Gluteus / Piriformis) · 60s je</div><div class="drill-detail">Aussenbein auf Rolle, Kreuzung über Knie für Piriformis</div></div><div class="drill"><div class="drill-name">Waden (Gastrocnemius) · 45s je</div><div class="drill-detail">Fuss dorsalflektieren für mehr Tiefe</div></div><div class="drill"><div class="drill-name">BWS-Mobilisation auf Rolle</div><div class="drill-detail">Hände hinter Kopf · Rolle quer unter BWS · langsam Extension</div></div></div>` },
+      { num:"02", title:"Statisches Dehnen + Atemarbeit", sub:"15–20 min", tag:"tt-mob", tagLabel:"Mobility",
+        goal:"Parasympathikus aktivieren. Muskeltonus senken. Morgen frisch sein.",
+        body:`<div class="drills"><div class="drill"><div class="drill-name">Hüftbeuger-Stretch (Kniender Ausfallschritt) · 60s je</div><div class="drill-detail">Becken neutral, kein Hohlkreuz, Körper aufrecht</div></div><div class="drill"><div class="drill-name">Hamstrings statisch (Rücken) · 60s je</div><div class="drill-detail">Rücken bleibt flach — Dehnung aus der Hüfte, nicht dem Rücken</div></div><div class="drill"><div class="drill-name">Adduktoren (Butterfly / Cossack) · 60s je</div><div class="drill-detail">Langsam in die Dehnung sinken, nicht federn</div></div><div class="drill"><div class="drill-name">90/90 Hip Stretch · 60s je Seite</div><div class="drill-detail">Beide Knie 90° · aufrecht sitzen · vordere und hintere Hüfte dehnen</div></div><div class="drill"><div class="drill-name">Atemübung: 4-7-8 oder Box Breathing · 3–5 min</div><div class="drill-detail">Einatmen 4s · halten 4s · ausatmen 4s · halten 4s — Nervensystem beruhigen</div><div class="drill-cue">💬 Heute ist Ruhe die Leistung. Freitag und Samstag brauchen einen frischen Daniel.</div></div></div>` }
+    ]
+  },
+  "1_fr": {
+    icon:"🔥", iconCls:"si-rsa", title:"STOP & GO + 5-10-5 + T-LAUF RSA",
+    sub:"Vollständige Einheit · 19.06", dur:"50–55 min", int:"Mittel-Hoch (85–95%)", focus:"CoD-RSA · 5-10-5 · T-Lauf · Vorbereitung Samstag",
+    note:"<b>Woche 1 Freitag:</b> RSA-Fokus mit Richtungswechsel. Stop & Go, 5-10-5 und T-Lauf kombiniert — CoD-Kapazität unter Ermüdung. Intensität nicht maximal ausreizen: Samstag ist die Peak-Platz-Einheit.",
+    blocks:[
+      { num:"01", title:"Warm-up", sub:"12 min vollständig", tag:"tt-mob", tagLabel:"Warm-Up",
+        goal:"Gelenkaktivierung + erste CoD-Eingewöhnung im Warm-up.",
+        body:`<div class="drills"><div class="drill"><div class="drill-name">5 min lockeres Einlaufen</div><div class="drill-detail">Zone 1–2, Atemrhythmus finden</div></div><div class="drill"><div class="drill-name">Lauf ABC je 1×20m</div><div class="drill-detail">A-March → A-Skip → Carioca → Laterals</div></div><div class="drill d-rsa"><div class="drill-name">CoD Eingewöhnung: 3× 5-10-5 locker @60–70%</div><div class="drill-detail">Bewegungsmuster einspielen — kein Tempo</div></div><div class="drill d-rsa"><div class="drill-name">3× Beschleunigung 20m @75–85%</div><div class="drill-detail">ZNS vorbereiten</div></div></div>` },
+      { num:"02", title:"Stop & Go Block", sub:"3×15m hin/zurück · 6 Runden · 50s Pause", tag:"tt-rsa", tagLabel:"Stop & Go",
+        goal:"Einstieg in den RSA-Block. Lineareres Format zum Aufwärmen der Stoppkapazität.",
+        body: rsaParamsHTML("6", "3×15m", "hin/zurück", "50s", "5 min locker") + `<div class="drills"><div class="drill d-rsa"><div class="drill-name">6 Runden · je 3×15m hin und zurück · Vollstopp</div><div class="drill-detail">Intensität: 85–90% · Vollstopp am Ende jedes 15m-Abschnitts</div><div class="drill-cue">💬 "Masse aufs Aussenbein beim Stopp — dann explosiv raus."</div></div></div>` },
+      { num:"03", title:"5-10-5 Stop & Go", sub:"6 Wdh. je Startseite · 25s Pause", tag:"tt-rsa", tagLabel:"5-10-5",
+        goal:"Richtungswechsel unter RSA-Ermüdung. Asymmetrie-Check: welche Seite fühlt sich schwächer an?",
+        body: fivetenHTML("6 Wdh. (3× rechts, 3× links)", "25s aktiv") + `<div class="drills"><div class="drill d-rsa"><div class="drill-name">Startposition Mitte: 5m rechts → Stop → 10m links → Stop → 5m zurück Mitte</div><div class="drill-detail">Abwechselnd rechts und links starten · 6 Wdh. Total</div><div class="drill-cue">💬 "Wende über Aussenbein, nicht Kurve — exzentrische Kraft bremst."</div></div><div class="drill d-rsa"><div class="drill-name">Asymmetrie-Check: rechts vs. links notieren</div><div class="drill-detail">Schwächere Seite subjektiv bewerten — Basis für W2</div></div></div>` },
+      { num:"04", title:"T-Lauf RSA", sub:"4 Wdh. · 30s Pause · vorwärts/seitwärts/rückwärts", tag:"tt-rsa", tagLabel:"T-Lauf",
+        goal:"Mehrdirektionales RSA-Element. T-Lauf = spielnahes Bewegungsmuster mit Sprint, seitlichem Shufflen und Rückwärtslauf.",
+        body: tLaufHTML("4 Wdh.", "30s aktiv") + `<div class="drills"><div class="drill d-rsa"><div class="drill-name">Aufbau T-Lauf: Start → 10m vor → 5m links Shuffle → 10m rechts Shuffle → 5m zurück Mitte → 10m rückwärts</div><div class="drill-detail">Seitwärts immer Shuffle (crossover), nie kreuzen · Rückwärts kontrolliert</div><div class="drill-cue">💬 "Hüfte bleibt immer Richtung Ziel — Kopf dreht sich mit."</div></div></div>`,
+        note:"W1 Fr: 4 Wdh. T-Lauf. Morgen Platz-Einheit — deshalb kein volles Volumen. Qualität der Stops wichtiger als Tempo." }
+    ]
+  },
+  "1_sa": {
+    icon:"⚽", iconCls:"si-platz", title:"PEAK-EINHEIT AUF DEM PLATZ",
+    sub:"Vollständige Einheit · 20.06", dur:"65–70 min", int:"Mittel-Hoch (95–100%)", focus:"Prog. Shuttle · Antritte · CoD · HSR · RSA",
+    note:"<b>Woche 1 Samstag:</b> Vollständige Platz-Einheit mit progressivem Shuttle als aerobem Kernstück, dann Antritte, CoD und RSA. Prog. Shuttle W1 = 3 Runden als Baseline — RPE notieren für Vergleich mit W2 Sa.",
+    blocks:[
+      { num:"01", title:"Warm-up auf dem Platz", sub:"15 min vollständig", tag:"tt-mob", tagLabel:"Warm-Up",
+        goal:"Vollständiges Warm-up auf Rasen — lange Einheit braucht beste Vorbereitung.",
+        body: WARMUP_PLATZ },
+      { num:"02", title:"Progressive Shuttle Runs", sub:"25s On / 35s Off · 3 Runden · W1 Baseline", tag:"tt-shuttle", tagLabel:"Prog. Shuttle",
+        goal:"Aerobe Kapazität + CoD kombiniert. Jede Runde progressiv länger — natürliche Intensitätsprogression. W1 = 3 Runden als Baseline.",
+        body: progShuttleHTML("3 Runden", "W1 Baseline: RPE nach Runde 3 notieren. Direkter Vergleich mit W2 Sa (5 Runden)."),
+        note:"3 Runden W1. +2 Runden in W2 = messbare Progression." },
+      { num:"03", title:"Antritte — Linear", sub:"aus Stand + aus Bewegung · 15m · 4×3", tag:"tt-speed", tagLabel:"Antritt",
+        goal:"Erster Schritt auf Rasen unter aerober Vorermüdung nach Shuttle.",
+        body: sprintParamsHTML("15m", "4×3", "1:10", "95–100%") + `<div class="drills"><div class="drill d-speed"><div class="drill-name">3 min Pause nach Shuttle → starten</div><div class="drill-detail">Aus Stand: 2×3 (15m) · Aus Bewegung: 2×3 (15m auf Signal)</div><div class="drill-cue">💬 "Pace nach Shuttle halten = echter Fitnessbeweis."</div></div></div>` },
+      { num:"04", title:"HSR Block — Box-to-Box", sub:">19.7 km/h · 12s/20s · 10 Bouts", tag:"tt-rsa", tagLabel:"HSR",
+        goal:"HSR unter Vorermüdung nach Shuttle. Box-to-Box ~65m. Sa W1 Baseline.",
+        body: hsrHTML("12s","20s","&gt;19.7","10","~650m") + `<div class="drills"><div class="drill d-rsa"><div class="drill-name">Bouts 1–7: Box-to-Box gerade ~65m · von Grundlinie zu Grundlinie</div><div class="drill-detail">Gleichmässige Pace · Bout endet bei Grundlinie · sofort 20s Pause</div></div><div class="drill d-rsa"><div class="drill-name">Bouts 8–10: Box-to-Box mit 45° CoD bei 40m</div><div class="drill-detail">Spielnäher — Richtungswechsel unter Ermüdung</div><div class="drill-cue">💬 "Pace nach Shuttle und Antritte halten = spielrealistische Fitness."</div></div></div>` },
+      { num:"05", title:"Grundlinie zu Grundlinie — 4×45s", sub:"1 Serie · 4 Läufe · 45s je · locker zurück", tag:"tt-ausd", tagLabel:"Ausdauer",
+        goal:"Aerobe Kapazität unter Ermüdung — ganzes Feld von Grundlinie zu Grundlinie. Tempoausdauer, kein Sprint.",
+        body:`<div class="params-grid"><div class="param-box rsa-box"><div class="param-label">Serien</div><div class="param-val rsa-val">1</div></div><div class="param-box rsa-box"><div class="param-label">Läufe</div><div class="param-val rsa-val">4×</div></div><div class="param-box rsa-box"><div class="param-label">Distanz</div><div class="param-val rsa-val" style="font-size:12px">GL→GL</div></div><div class="param-box rsa-box"><div class="param-label">Vorgabe</div><div class="param-val rsa-val">45s</div></div></div><div class="drills"><div class="drill d-ausd"><div class="drill-name">4× Grundlinie zu Grundlinie in je 45s</div><div class="drill-detail">Ganzes Feld (~100m) · Zieltempo gleichmässig verteilen · locker zur Grundlinie zurückgehen nach jedem Lauf</div><div class="drill-cue">💬 "Nicht sprinten — gleichmässiges Tempo. 45s = kontrolliertes Laufen, nicht Rennen."</div></div></div>`,
+        note:"W1 Sa: 1 Serie (4 Läufe). Baseline-Einheit — RPE und Tempo notieren." },
+      { num:"06", title:"RSA Abschluss: Stop & Go + 5-10-5", sub:"2×6 Stop&Go · 6 Wdh. 5-10-5", tag:"tt-rsa", tagLabel:"RSA",
+        goal:"Letzter RSA-Block unter kumulativer Ermüdung. Stops unter Müdigkeit = höchster Transfereffekt.",
+        body:`<table class="sets-table"><tr><th>Set</th><th>Format</th><th>Wdh.</th><th>Pause/Wdh.</th><th>Satzpause</th></tr><tr><td>1</td><td>Stop &amp; Go 3×15m</td><td>6×</td><td>50s</td><td>3 min</td></tr><tr><td>2</td><td>Stop &amp; Go 3×15m</td><td>6×</td><td>50s</td><td>—</td></tr></table>` + fivetenHTML("6 Wdh. (3× rechts, 3× links)", "25s") + `<div class="note-box">📌 <b>Sa W1 Baseline:</b> Prog. Shuttle 3 Runden · ~650m HSR Box-to-Box · 4×GL→GL 45s · Stop&Go + 5-10-5. RPE und Qualität notieren — Vergleich Sa W2 (wenn nochmal Shuttle).</div>` }
+    ]
+  },
+  "1_so": {
+    icon:"😴", iconCls:"si-off", title:"RUHETAG — VOLLE ERHOLUNG",
+    sub:"OFF · 21.06", dur:"—", int:"—", focus:"Vollständige Erholung · Batterie laden",
+    note:"<b>Woche 1 Sonntag:</b> Kein Training. Bewusste Erholung nach der Peak-Einheit am Samstag. Optional: lockerer Spaziergang oder leichte Mobility.",
+    blocks:[
+      { num:"01", title:"Aktive Erholung (optional)", sub:"20–30 min · Zone 1 oder Mobility", tag:"tt-mob", tagLabel:"Recovery",
+        goal:"Durchblutung fördern ohne neue Belastung. Nicht erzwingen.",
+        body:`<div class="drills"><div class="drill"><div class="drill-name">Option A: 20–30 min lockerer Spaziergang</div><div class="drill-detail">Kein Puls-Check — einfach bewegen</div></div><div class="drill"><div class="drill-name">Option B: 15 min leichte Mobility</div><div class="drill-detail">90/90 Hip · Couch Stretch · World's Greatest · alles ohne Druck</div></div></div>`,
+        note:"Kein Training zwingend. Morgen (Mo) startet Woche 2 — Kraft + Plyometrie auf höherem Level." }
+    ]
+  },
+
+  "2_mo": {
+    icon:"🏋️", iconCls:"si-kraft", title:"KONTRAST WOCHE 2 + PLATZ — VOLLGAS",
+    sub:"Vollständige Einheit · 22.06", dur:"80–90 min", int:"Hoch (RPE 8–9) + 100% Platz", focus:"Kontrasttraining schwer · dann Peak-Speed auf Platz",
+    note:"<b>Woche 2 Montag:</b> Volle Kontrastmethode — jetzt mit höherem Gewicht als Woche 1. Hürdensprünge nach Back Squat sind der neuralen Qualitätsindikator. Trap Bar 2-1-1-2 mit mehr Last. Danach direkt auf den Platz — härteste Kombinations-Einheit des Blocks.",
+    blocks:[
+      { num:"01", title:"Kraft Warm-up", sub:"15 min vollständig", tag:"tt-mob", tagLabel:"Warm-Up",
+        goal:"Nervensystem und Gelenke für schwere Kontraste vorbereiten. Plyometrie-Eingewöhnung pflichtmässig.",
+        body: WARMUP_KRAFT + `<div class="drills" style="margin-top:6px"><div class="drill d-kraft"><div class="drill-name">Plyometrie-Eingewöhnung (nach Kraft WU)</div><div class="drill-detail">Box Jump 3×3 (niedrig) · Standweitsprung 2×2 · Hürde 3×2 reaktiv</div></div></div>` },
+      { num:"02", title:"1a Back Squat → 1b Box Jump → 1c Hürdensprünge", sub:"3 Runden · schwerer als W1 · Satzpause 2 min", tag:"tt-kraft", tagLabel:"Kontrast",
+        goal:"Woche 2: Gewicht steigt gegenüber W1. Hürdensprünge als Qualitätscheck — wenn Kontaktzeit steigt, war Squat zu schwer.",
+        body:`<table class="sets-table"><tr><th></th><th>Übung</th><th>Sätze</th><th>Wdh.</th><th>Pause</th></tr><tr><td>1a</td><td>Back Squat</td><td>3</td><td>5</td><td>→ sofort 1b</td></tr><tr><td>1b</td><td>Box Jump (max. Höhe)</td><td>3</td><td>3</td><td>→ sofort 1c</td></tr><tr><td>1c</td><td>Hürdensprünge (5 Hürden)</td><td>3</td><td>5 Sprünge</td><td>2 min</td></tr></table><div class="drills" style="margin-top:8px"><div class="drill d-kraft"><div class="drill-name">Squat W2: RPE 8 anstreben — ca. +5–10% gegenüber W1</div><div class="drill-detail">Hürden reaktiv: minimale Bodenzeit, Arme aktiv, Blick geradeaus</div><div class="drill-cue">💬 "Hürden sind der Test — wenn die Kontaktzeit steigt, war der Squat zu schwer. Qualität vor Last."</div></div></div>` },
+      { num:"03", title:"2a Hip Thrust → 2b Standweitsprung", sub:"3 Runden · heavy · Satzpause 2 min", tag:"tt-kraft", tagLabel:"Kontrast",
+        goal:"Maximale horizontale Kraftübertragung. Schwerer Hip Thrust + weiter Standweitsprung = direkter Sprint-Transfer.",
+        body:`<table class="sets-table"><tr><th></th><th>Übung</th><th>Sätze</th><th>Wdh.</th><th>Pause</th></tr><tr><td>2a</td><td>Hip Thrust (heavy, RPE 8)</td><td>3</td><td>6</td><td>→ sofort 2b</td></tr><tr><td>2b</td><td>Standweitsprung (max. Weite)</td><td>3</td><td>3</td><td>2 min</td></tr></table><div class="drills" style="margin-top:8px"><div class="drill d-kraft"><div class="drill-name">W2: Gewicht erhöhen — Explosivität der Sprünge muss gleich bleiben</div><div class="drill-detail">Standweitsprung: Abstand W1 vs W2 notieren — sichtbarer Fortschritt?</div><div class="drill-cue">💬 "Weiter als W1? Dann hat die Woche 1 gewirkt."</div></div></div>` },
+      { num:"04", title:"3a Bulgarian Split Squat → 3b Einbeiniger Box Jump", sub:"3 Runden · je Bein · Satzpause 2 min", tag:"tt-kraft", tagLabel:"Kontrast",
+        goal:"Unilateral volle Intensität. Einbeiniger Box Jump mit Vorkontakt — reaktive Einbein-Steifigkeit.",
+        body:`<table class="sets-table"><tr><th></th><th>Übung</th><th>Sätze</th><th>Wdh.</th><th>Pause</th></tr><tr><td>3a</td><td>Bulgarian Split Squat</td><td>3</td><td>6 je Bein</td><td>→ sofort 3b</td></tr><tr><td>3b</td><td>Einbeiniger Box Jump (Vorkontakt)</td><td>3</td><td>3 je Bein</td><td>2 min</td></tr></table><div class="drills" style="margin-top:8px"><div class="drill d-kraft"><div class="drill-name">Vorkontakt: kurz auf Boden tippen → sofort explosiv auf Box</div><div class="drill-detail">Schwächeres Bein zuerst trainieren · Asymmetrie bewusst wahrnehmen</div><div class="drill-cue">💬 "Einbeinige Kraft = Spielkraft. Kein Bein vernachlässigen."</div></div></div>` },
+      { num:"05", title:"4a Trap Bar Deadlift → 4b Sprungsequenz 2-1-1-2", sub:"3 Runden · W2 schwerer · Satzpause 2 min", tag:"tt-kraft", tagLabel:"Kontrast",
+        goal:"Posteriore Kette → explosive Sprungsequenz. W2: Last gegenüber W1 erhöhen, Sprungqualität muss gleich bleiben.",
+        body:`<table class="sets-table"><tr><th></th><th>Übung</th><th>Sätze</th><th>Wdh.</th><th>Pause</th></tr><tr><td>4a</td><td>Trap Bar Deadlift</td><td>3</td><td>5</td><td>→ sofort 4b</td></tr><tr><td>4b</td><td>Sprungsequenz 2-1-1-2</td><td>3</td><td>4 Sprünge</td><td>2 min</td></tr></table><div class="drills" style="margin-top:8px"><div class="drill d-kraft"><div class="drill-name">Sprungsequenz 2-1-1-2: Beidbeinig → Links → Rechts → Beidbeinig</div><div class="drill-detail">W2: +5–10kg gegenüber W1 wenn Technik sauber war · Rücken neutral, Knie aktiv</div><div class="drill-cue">💬 "Sprünge W2: gleiche Qualität wie W1 bei mehr Last = Adaptation sichtbar."</div></div><div class="drill d-kraft"><div class="drill-name">Core-Abschluss</div><div class="drill-detail">Pallof Press Rotation 2×10 je · Medball Rotation Wand explosiv 2×5 je</div></div></div>` },
+      { num:"06", title:"Platz-Einheit: Speed + CoD", sub:"direkt nach Kraft · auf dem Platz · 30–35 min", tag:"tt-platz", tagLabel:"Platz",
+        goal:"Maximaler Transfer — Kraft direkt in Speed auf Rasen umsetzen. Post-Kraft-Speed ist spielrealistische Belastung.",
+        body:`<div class="drills"><div class="drill"><div class="drill-name">5 min Übergang / Auslockerung vom Gym zum Platz</div><div class="drill-detail">Lockeres Traben, Sprunggelenke aktivieren</div></div><div class="drill d-platz"><div class="drill-name">Antritte aus Stand + aus Bewegung: 4×3 (15m) · Pause 1:10</div><div class="drill-detail">100% Intensität — nach Kraft ist das der härteste Moment. Genau das trainieren wir.</div><div class="drill-cue">💬 "Jetzt zeigt sich, ob die Kraft auf den Platz kommt."</div></div><div class="drill d-platz"><div class="drill-name">45° Cutting reaktiv: 4×3 je Seite · Pause 1:10</div><div class="drill-detail">Signal: Handzeichen · 100% in den Cut</div></div><div class="drill d-platz"><div class="drill-name">Stop & Go Abschluss: 4 Runden · 3×15m hin/zurück · 50s Pause</div><div class="drill-detail">Letzter Block — Qualität der Stops wichtiger als Tempo</div></div></div>`,
+        note:"Längste Einheit des Blocks. Danach Dienstag reine Speed-Arbeit — deshalb heute alles in einem." }
+    ]
+  },
+  "2_di": {
+    icon:"⚡", iconCls:"si-speed", title:"SPEED — LANGE ACC. + TOP SPEED",
+    sub:"Vollständige Einheit · 23.06", dur:"45–50 min", int:"Maximal (100%)", focus:"30m-Sprints · Fliegende Sprints · Max Velocity",
+    note:"<b>Woche 2 Dienstag:</b> Echter Sprinttag. 100% Intensität. Fliegende Sprints entwickeln Max Velocity — der wichtigste Reiz für Top-Speed-Entwicklung. Pausen vollständig einhalten: 1:20 Verhältnis.",
+    blocks:[
+      { num:"01", title:"Speed Warm-up", sub:"15 min vollständig", tag:"tt-mob", tagLabel:"Warm-Up",
+        goal:"Vollständige neuromuskuläre Aktivierung. Letzter Build-up auf 95% bevor echte Sprints starten.",
+        body: WARMUP_STANDARD },
+      { num:"02", title:"30m Sprint aus Stand", sub:"4 Wiederholungen · Pause 1:20", tag:"tt-speed", tagLabel:"Acc.",
+        goal:"Volle Beschleunigung bis 30m. Aus unterschiedlichen Startpositionen. Basis für fliegende Sprints.",
+        body: sprintParamsHTML("30m", "4×", "1:20", "100%") + `<div class="drills"><div class="drill d-speed"><div class="drill-name">Sprint 1–2: aus neutralem Stand</div><div class="drill-detail">Normaler Startmechanismus — Vorwärtslehne, Arm-Bein-Koordination</div></div><div class="drill d-speed"><div class="drill-name">Sprint 3–4: aus Bewegung oder aufdrehen</div><div class="drill-detail">Spielnäher — aus dem Joggen ins Maximum beschleunigen</div><div class="drill-cue">💬 30m = Übergangsphase von Acc zu Max Vel. Nicht abflachen in Meter 20–30.</div></div></div>` },
+      { num:"03", title:"Fliegende Sprints — Max Velocity", sub:"20m fliegend · aus 20m Anlauf · 4 Wdh.", tag:"tt-speed", tagLabel:"Max Vel.",
+        goal:"Höchstgeschwindigkeit entwickeln. Anlaufstrecke = volle Beschleunigung, dann Messzone 20m.",
+        body: sprintParamsHTML("20m fliegend", "4×", "1:20", "100%") + `<div class="drills"><div class="drill d-speed"><div class="drill-name">20m Anlauf → Messzone 20m fliegend</div><div class="drill-detail">Total 40m laufen · im Anlauf Geschwindigkeit aufbauen · in der Messzone alles geben</div><div class="drill-cue">💬 "Aufrechte Haltung in der Messzone. Knie hoch, Arm schnell, Fuss unter Hüfte."</div></div></div>`,
+        note:"Falls müde nach Bout 3: Bout 4 weglassen. 3 qualitative Bouts > 4 ermüdete." },
+      { num:"04", title:"Reaktive Antritte auf Signal", sub:"2× je Richtung · 3 Sets (15m)", tag:"tt-speed", tagLabel:"Reaktion",
+        goal:"Kognitive Schnelligkeit kombiniert mit physischer. Spielrealismus.",
+        body:`<div class="drills"><div class="drill d-speed"><div class="drill-name">3×2 je Richtung auf visuelles Signal</div><div class="drill-detail">Signal: Handbewegung oder Ball fallen lassen · Intensität: 100%</div><div class="drill-cue">💬 Letzter Block — mental frisch bleiben.</div></div></div>` }
+    ]
+  },
+  "2_mi": {
+    icon:"🔥", iconCls:"si-rsa", title:"RSA — REPETITIVE SPRINTFÄHIGKEIT",
+    sub:"Vollständige Einheit · 24.06", dur:"50–55 min", int:"Hoch (95–100%)", focus:"Ermüdungsresistenz · Anaerobe Kapazität",
+    note:"<b>Woche 2 Mittwoch:</b> Härtester Tag des Blocks. RSA unter maximaler Intensität — die Fähigkeit, nach kurzen Pausen wieder voll zu sprinten. Kernkompetenz im modernen Fussball.",
+    blocks:[
+      { num:"01", title:"Warm-up", sub:"12 min progressiv", tag:"tt-mob", tagLabel:"Warm-Up",
+        goal:"Auf RSA-Intensität vorbereiten. Stop & Go im Warm-up.",
+        body:`<div class="drills"><div class="drill"><div class="drill-name">5 min Einlaufen + Running ABC</div><div class="drill-detail">Atemrhythmus finden · Lauf ABC je 1×20m</div></div><div class="drill d-rsa"><div class="drill-name">Stop & Go progressiv: 3× (3×15m) — locker</div><div class="drill-detail">Intensität steigend: 60% → 75% → 85%</div></div><div class="drill d-rsa"><div class="drill-name">3 Beschleunigungen @80%</div><div class="drill-detail">30m · ZNS aktivieren ohne zu verbrauchen</div></div></div>` },
+      { num:"02", title:"RSA Block A — Lineare Sprints", sub:"2 Serien × 5 Sprints · 6s · 1:4", tag:"tt-rsa", tagLabel:"RSA Linear",
+        goal:"Lineare Sprintfähigkeit unter Ermüdung. Abfall zwischen Sprint 1 und 5 einer Serie < 5%.",
+        body: rsaParamsHTML("2", "5×", "6s (~40m)", "32s", "1 min 30s") + `<div class="drills"><div class="drill d-rsa"><div class="drill-name">Serie 1: 5× Sprint 6s linear</div><div class="drill-detail">Sprint 1 Pace = Referenz · Ziel: kein Abfall > 5% bis Sprint 5</div></div><div class="drill d-rsa"><div class="drill-name">Serie 2: 5× Sprint 6s linear</div><div class="drill-detail">Selbe Qualität wie Serie 1 — falls deutlicher Abfall → 4 Sprints reichen</div><div class="drill-cue">💬 "6s Vollgas. Dann kurz stehen. Dann sofort wieder los."</div></div></div>`,
+        note:"Work/Rest 1:4 ist das Minimum. Nicht kürzer pausieren. RSA trainiert nur, wenn die Intensität hoch bleibt." },
+      { num:"03", title:"RSA Block B — Stop & Go", sub:"8 Runden · 3×15m hin/zurück · 40s Pause", tag:"tt-rsa", tagLabel:"Stop & Go",
+        goal:"Richtungswechsel-RSA unter kumulativer Ermüdung. Härtester Block der Einheit.",
+        body: rsaParamsHTML("8", "3×15m", "hin/zurück", "40s", "—") + `<div class="drills"><div class="drill d-rsa"><div class="drill-name">8 Runden · je 3×15m hin und zurück · Vollstopp</div><div class="drill-detail">Intensität: 95% · 40s Pause zwischen Runden · 5 min locker nach Block A</div><div class="drill-cue">💬 Wenn Runde 7–8 stark nachlassen → 6 Runden reichen für heute. Qualität über Volumen.</div></div></div>` },
+      { num:"04", title:"Ausdauer Nachblock — HSR Box-to-Box", sub:"HIIT oder HSR · 15 min", tag:"tt-ausd", tagLabel:"Ausdauer",
+        goal:"Aerobes System nach anaerober Hauptarbeit nochmals ansprechen. Box-to-Box Format.",
+        body:`<div class="drills"><div class="drill d-ausd"><div class="drill-name">Option A: HIIT · 3×4min @85% – 2min Pause</div><div class="drill-detail">Unter Ermüdung aerob arbeiten = spielrealistische Belastung</div></div><div class="drill d-ausd"><div class="drill-name">Option B: HSR Box-to-Box · 8×10s @70–80% – 40s Pause · 2 Serien</div><div class="drill-detail">Von Grundlinie zu Grundlinie · 5 min locker zwischen Serien · ~650m HSR Total</div><div class="drill-cue">💬 @70–80% = flüssig laufen, nicht sprinten. Box-to-Box = volle Feldlänge.</div></div></div>`,
+        note:"Wenn Körper nach Block A + B leer ist → Option B wählen (niedrigere Intensität). Nichts erzwingen." }
+    ]
+  },
+  "2_do": {
+    icon:"🏋️", iconCls:"si-kraft", title:"KRAFT UKK KOMPAKT",
+    sub:"Vollständige Einheit · 25.06", dur:"45–50 min", int:"Mittel (RPE 7)", focus:"Krafterhalt · Volumen reduziert · kein neuer Peak",
+    note:"<b>Woche 2 Donnerstag:</b> Gleiches Kontrast-Schema wie Montag, aber reduziertes Volumen — 2 statt 3 Runden. Freitag ist der letzte Hochlasttag. Heute Signal setzen, nicht belasten.",
+    blocks:[
+      { num:"01", title:"Kraft Warm-up", sub:"12 min", tag:"tt-mob", tagLabel:"Warm-Up",
+        goal:"Gelenke und Rumpf aktivieren ohne zu erschöpfen.",
+        body: WARMUP_KRAFT },
+      { num:"02", title:"Kontrast kompakt — 3 Paare · 2 Runden", sub:"Back Squat / Hip Thrust / BSS · je 2 Sätze", tag:"tt-kraft", tagLabel:"Kontrast",
+        goal:"Kraft erhalten. Gleiche Paare wie Montag — reduzierte Sätze. Kein Versuch neue Last zu steigern.",
+        body:`<table class="sets-table"><tr><th></th><th>Kraft</th><th>Explosion</th><th>Sätze</th><th>Pause</th></tr><tr><td>1</td><td>Back Squat 5×</td><td>Box Jump 3×</td><td>2</td><td>2 min</td></tr><tr><td>2</td><td>Hip Thrust 6×</td><td>Standweitsprung 3×</td><td>2</td><td>2 min</td></tr><tr><td>3</td><td>Bulgarian Split Squat 6× je</td><td>Einb. Box Jump 3× je</td><td>2</td><td>2 min</td></tr></table><div class="drills" style="margin-top:8px"><div class="drill d-kraft"><div class="drill-name">Gewicht: gleich wie Montag oder leicht darunter</div><div class="drill-detail">RPE 7 — nicht mehr. Morgen ist der letzte Peak-Tag.</div><div class="drill-cue">💬 "Heute trainieren wir, damit wir morgen alles geben können."</div></div></div>` },
+      { num:"03", title:"Trap Bar Deadlift → Sprungsequenz 2-1-1-2 + Core", sub:"2 Runden · reduziert", tag:"tt-kraft", tagLabel:"Kontrast",
+        goal:"Posteriore Kette ansprechen. Sprungsequenz 2-1-1-2 als Abschluss.",
+        body:`<table class="sets-table"><tr><th></th><th>Übung</th><th>Sätze</th><th>Wdh.</th><th>Pause</th></tr><tr><td>4a</td><td>Trap Bar Deadlift</td><td>2</td><td>5</td><td>→ sofort 4b</td></tr><tr><td>4b</td><td>Sprungsequenz 2-1-1-2</td><td>2</td><td>4 Sprünge</td><td>2 min</td></tr></table><div class="drills" style="margin-top:8px"><div class="drill d-kraft"><div class="drill-name">Sprungsequenz 2-1-1-2: Beidbeinig → Links → Rechts → Beidbeinig</div><div class="drill-detail">RPE 7 max — Qualität der Sprünge wichtiger als Höhe</div></div><div class="drill d-kraft"><div class="drill-name">Core-Abschluss</div><div class="drill-detail">Pallof Press isometrisch 2×10 je · Medball Rotation 2×5 je</div></div></div>` }
+    ]
+  },
+  "2_fr": {
+    icon:"⚽", iconCls:"si-platz", title:"PEAK — LETZTER TRAININGSTAG",
+    sub:"Vollständige Einheit · 26.06", dur:"70–75 min", int:"Hoch (95–100%)", focus:"CoD · Resisted · HSR Box-to-Box · GL→GL · Stop & Go",
+    note:"<b>Woche 2 Freitag — Letzter Trainingstag des Blocks.</b> Sa + So komplett frei → 2 volle Erholungstage für Vorbereitungsstart Montag 30.06. Alles rauslassen — danach ist Erholung die einzige Aufgabe.",
+    blocks:[
+      { num:"01", title:"Warm-up auf dem Platz", sub:"15 min vollständig", tag:"tt-mob", tagLabel:"Warm-Up",
+        goal:"Peak-Einheit — beste Vorbereitung möglich. Kein Abkürzen.",
+        body: WARMUP_PLATZ },
+      { num:"02", title:"CoD reaktiv auf Signal", sub:"4×3 je Richtung · Pause 1:10", tag:"tt-platz", tagLabel:"CoD",
+        goal:"Höchste CoD-Intensität des Blocks. Reaktives Element — Spielrealismus.",
+        body: sprintParamsHTML("15–20m", "4×3 je", "1:10", "100%") + `<div class="drills"><div class="drill d-platz"><div class="drill-name">Antritt + Richtungswechsel auf Signal nach 10m</div><div class="drill-detail">Links / Rechts auf Handzeichen · 4×3 je Seite · volle Intensität</div><div class="drill-cue">💬 "Hüfte dreht zuerst — dann Fuss, dann Schulter."</div></div></div>` },
+      { num:"03", title:"Fliegende Sprints — Max Velocity", sub:"20m Anlauf · 10m Vollsprint · 3×", tag:"tt-speed", tagLabel:"Max Vel.",
+        goal:"Höchstgeschwindigkeit bei maximaler Vorermüdung. 20m Anlauf = volle Beschleunigung, 10m Messzone = alles geben.",
+        body: sprintParamsHTML("10m fliegend", "3×", "2–3 min", "100%") + `<div class="drills"><div class="drill d-speed"><div class="drill-name">Aufbau: 20m Anlauf → 10m Messzone vollgas</div><div class="drill-detail">Total 30m laufen · im Anlauf flüssig beschleunigen · in der Messzone alles rauslassen · komplett ausregenieren zwischen den Sprints</div><div class="drill-cue">💬 "Aufrechte Haltung in der Messzone. Knie hoch, Arm schnell, Fuss unter Hüfte — nicht bremsen."</div></div></div>` },
+      { num:"04", title:"HSR Box-to-Box", sub:">19.7 km/h · 12s/20s · 2×8 Bouts", tag:"tt-ausd", tagLabel:"HSR",
+        goal:"HSR Box-to-Box unter Vorermüdung — ~780m Total. Letzten 4 Bouts mit CoD.",
+        body: hsrHTML("12s","20s","&gt;19.7","16","~780m") + `<div class="drills"><div class="drill d-ausd"><div class="drill-name">Block A: 8 Bouts Box-to-Box gerade · ~65m · 2 min Pause</div><div class="drill-detail">Von Grundlinie zu Grundlinie · gleichmässige Pace · sofort 20s Pause nach jedem Bout</div></div><div class="drill d-ausd"><div class="drill-name">Block B: 4 Bouts gerade + 4 Bouts mit 45° CoD bei 40m</div><div class="drill-detail">CoD-Bouts: Box-to-Box bis 40m, dann Richtungswechsel und weiter</div><div class="drill-cue">💬 "Pace nach Resisted Sprints halten = Spielrealität. Box-to-Box = immer volle Distanz."</div></div></div>` },
+      { num:"05", title:"Grundlinie zu Grundlinie — 2× (4×45s)", sub:"2 Serien · 4 Läufe · 45s je · locker zurück · 3 min Serienpause", tag:"tt-ausd", tagLabel:"GL→GL",
+        goal:"Aerobe Kapazität und Tempoausdauer unter kumulativer Ermüdung. Doppeltes Volumen gegenüber W1 Sa.",
+        body:`<div class="params-grid"><div class="param-box rsa-box"><div class="param-label">Serien</div><div class="param-val rsa-val">2×</div></div><div class="param-box rsa-box"><div class="param-label">Läufe</div><div class="param-val rsa-val">4×</div></div><div class="param-box rsa-box"><div class="param-label">Distanz</div><div class="param-val rsa-val" style="font-size:12px">GL→GL</div></div><div class="param-box rsa-box"><div class="param-label">Vorgabe</div><div class="param-val rsa-val">45s</div></div></div><div class="drills"><div class="drill d-ausd"><div class="drill-name">Serie 1: 4× Grundlinie zu Grundlinie in je 45s</div><div class="drill-detail">Ganzes Feld (~100m) · gleichmässiges Tempo · locker zurückgehen nach jedem Lauf · 3 min Serienpause</div></div><div class="drill d-ausd"><div class="drill-name">Serie 2: 4× Grundlinie zu Grundlinie in je 45s</div><div class="drill-detail">Selbe Vorgabe wie Serie 1 · Tempo halten unter Ermüdung</div><div class="drill-cue">💬 "45s = kontrolliertes Laufen. W1 Sa: 1 Serie — W2 Fr: 2 Serien = messbare Steigerung."</div></div></div>` },
+      { num:"06", title:"Stop & Go Abschluss", sub:"6 Runden · 3×15m hin/zurück · 50s Pause", tag:"tt-platz", tagLabel:"Stop & Go",
+        goal:"Letzter Block des gesamten 2-Wochen-Programms. Unter kumulativer Ermüdung saubere Stops.",
+        body: rsaParamsHTML("6", "3×15m", "hin/zurück", "50s", "—") + `<div class="drills"><div class="drill d-platz"><div class="drill-name">Letzter Block — dann 2 Tage vollständige Erholung</div><div class="drill-detail">Sa + So OFF · Montag 30.06 Vorbereitungsstart</div><div class="drill-cue">💬 "Du hast 2 Wochen Arbeit gemacht. Diese 6 Runden sind das letzte Kapitel."</div></div></div>`,
+        note:"<b>Abschluss 26.06:</b> Sa + So komplett frei. Schlafen, essen, regenerieren. <b>Montag 30.06 startet die Vorbereitung — du bist bereit.</b>" }
+    ]
+  },
+  "2_sa": {
+    icon:"😴", iconCls:"si-off", title:"RUHETAG — AKTIVE ERHOLUNG",
+    sub:"OFF · 27.06", dur:"Optional 20–30 min", int:"Sehr tief", focus:"Erholung · Körper vorbereiten · kein strukturiertes Training",
+    note:"<b>Woche 2 Samstag:</b> Kein Training. Bewusste Erholung nach der härtesten Einheit des Blocks (Freitag). Der Körper braucht jetzt Ruhe — nicht mehr Reiz. Morgen (So) ebenfalls OFF.",
+    blocks:[
+      { num:"01", title:"Aktive Erholung (optional)", sub:"20–30 min · Zone 1", tag:"tt-mob", tagLabel:"Recovery",
+        goal:"Durchblutung fördern ohne neue Belastung. Nicht erzwingen.",
+        body:`<div class="drills"><div class="drill"><div class="drill-name">Option A: 20–30 min lockerer Spaziergang</div><div class="drill-detail">Kein Sport, kein Puls — einfach bewegen, frische Luft</div></div><div class="drill"><div class="drill-name">Option B: 15 min leichte Mobility / Stretching</div><div class="drill-detail">90/90 Hip · Couch Stretch · WGS · Hamstring Floss — alles ohne Druck</div></div></div>` },
+      { num:"02", title:"Tipps für das Wochenende vor der Vorbereitung", sub:"Ernährung · Schlaf · Mental", tag:"tt-mob", tagLabel:"Tipps",
+        goal:"Den Körper optimal auf Montag vorbereiten — das ist die eigentliche Arbeit jetzt.",
+        body:`<div class="drills"><div class="drill d-ausd"><div class="drill-name">Schlaf: 8–9 Stunden beide Nächte</div><div class="drill-detail">Wichtigste Regenerationsmaßnahme. Konsequent frühschlafen — Handy weg um 22:00.</div><div class="drill-cue">💬 Schlaf ist kein Luxus. Ein ausgeschlafener Spieler läuft 10% mehr HSR als ein müder.</div></div><div class="drill d-ausd"><div class="drill-name">Ernährung: Kohlenhydrate aktiv laden</div><div class="drill-detail">Sa + So: Pasta, Reis, Brot, Haferflocken. Glykogenspeicher füllen für die erste intensive Vorbereitung. Nicht zu viel Fett + Protein — Carbs dominieren jetzt.</div><div class="drill-cue">💬 Zu wenig Kohlenhydrate = Leistungseinbruch in der ersten Trainingseinheit.</div></div><div class="drill d-rsa"><div class="drill-name">Flüssigkeit: 2–3 Liter täglich, Sa + So</div><div class="drill-detail">Nicht erst am Montag trinken. Hydrierung beginnt 48h vorher.</div></div><div class="drill d-speed"><div class="drill-name">Mental: Erwartungen managen</div><div class="drill-detail">Erster Tag Vorbereitung = nicht alles zeigen müssen. Zuhören, beobachten, ankommen. Die Arbeit der letzten 2 Wochen zahlt sich über Wochen aus — nicht am ersten Tag.</div><div class="drill-cue">💬 "Bereit sein heisst nicht nervös sein. Vertraue dem Prozess."</div></div><div class="drill d-speed"><div class="drill-name">Material vorbereiten</div><div class="drill-detail">Trikot, Stollenschuhe, Trinkflasche, Snack für Pause — alles bereit legen. Sonntag Abend erledigt, damit Montag Morgen stressfrei ist.</div></div></div>`,
+        note:"Sa + So vollständig OFF. <b>Montag 30.06: Vorbereitungsstart.</b> Du hast 2 Wochen Arbeit gemacht — jetzt ist Erholung die Leistung." }
+    ]
+  },
+  "2_so": {
+    icon:"🔋", iconCls:"si-off", title:"RUHETAG — VOLLSTÄNDIGE ERHOLUNG",
+    sub:"OFF · 28.06", dur:"—", int:"—", focus:"Vollständige Ruhe · letzter Tag vor Vorbereitungsstart",
+    note:"<b>Woche 2 Sonntag:</b> Kein Training. Heute ist der letzte Tag vor der Vorbereitungsphase. Schlafen, essen, mental vorbereiten — das ist die Aufgabe.",
+    blocks:[
+      { num:"01", title:"Vollständige Ruhe", sub:"Kein Training heute", tag:"tt-mob", tagLabel:"OFF",
+        goal:"Neuromuskuläre und mentale Erholung maximieren. Körper und Kopf bereit machen für Montag.",
+        body:`<div class="drills"><div class="drill"><div class="drill-name">Kein strukturiertes Training</div><div class="drill-detail">Spaziergang erlaubt — aber kein Joggen, keine Sprints, kein Gym</div></div><div class="drill d-ausd"><div class="drill-name">Letzte Mahlzeit vor der Vorbereitung planen</div><div class="drill-detail">Sonntag Abend: kohlenhydratreiche Mahlzeit · 2–3 Stunden vor dem Schlafen · z.B. Pasta, Reis mit Hühnchen, Brot</div><div class="drill-cue">💬 Gut essen = Glykogen tanken = Montag von Anfang an Vollgas möglich.</div></div><div class="drill d-speed"><div class="drill-name">Schlafzeit: spätestens 22:30</div><div class="drill-detail">8–9 Stunden anstreben. Handy Flugmodus — Schlafqualität entscheidet.</div></div><div class="drill d-speed"><div class="drill-name">Mental: positiv in den ersten Tag gehen</div><div class="drill-detail">Nicht versuchen, alles am ersten Tag zu zeigen. Zuhören, beobachten, ankommen. Vertraue der Arbeit der letzten 2 Wochen.</div><div class="drill-cue">💬 "Du hast 2 Wochen trainiert, damit du Montag leistungsfähig bist — nicht damit du Montag leer bist."</div></div></div>`,
+        note:"<b>Morgen 30.06: Start Vorbereitungsphase.</b> Alles was du in diesen 2 Wochen gemacht hast zahlt sich ab jetzt aus." }
+    ]
+  }
+};
+
+let currentWeek = 1;
+let currentDay = 'mo';
+
+function setWeek(w) {
+  currentWeek = w;
+  currentDay = 'mo';
+  document.querySelectorAll('.week-tab').forEach((t,i) => t.classList.toggle('active', i+1===w));
+  const fills = ["40%","100%"];
+  const labels = ["Woche 1 — Lockerer Aufbau","Woche 2 — Vollgas bis Freitag"];
+  document.getElementById('prog-label').textContent = labels[w-1];
+  document.getElementById('prog-fill').style.width = fills[w-1];
+  renderDayStrip();
+  renderSession();
+}
+
+function setDay(day) {
+  currentDay = day;
+  renderDayStrip();
+  renderSession();
+}
+
+const DAY_LABELS = { mo:"MO", di:"DI", mi:"MI", do:"DO", fr:"FR", sa:"SA", so:"SO" };
+const DAY_NAMES  = { mo:"Montag", di:"Dienstag", mi:"Mittwoch", do:"Donnerstag", fr:"Freitag", sa:"Samstag", so:"Sonntag" };
+
+const WEEK_DAYS = {
+  1: ['mo','di','mi','do','fr','sa','so'],
+  2: ['mo','di','mi','do','fr','sa','so']
+};
+
+const DAY_BADGES = {
+  1: { mo:"b-kraft", di:"b-speed", mi:"b-ausd", do:"b-mob", fr:"b-rsa", sa:"b-platz", so:"b-off" },
+  2: { mo:"b-kraft", di:"b-speed", mi:"b-rsa",  do:"b-kraft", fr:"b-platz", sa:"b-off", so:"b-off" }
+};
+const DAY_BADGE_LABELS = {
+  1: { mo:"Kraft", di:"Speed", mi:"HSR", do:"Regen", fr:"RSA/CoD", sa:"Platz", so:"OFF" },
+  2: { mo:"Kraft", di:"Speed", mi:"RSA",      do:"Kraft", fr:"Peak", sa:"OFF", so:"OFF" }
+};
+
+function renderDayStrip() {
+  const days = WEEK_DAYS[currentWeek];
+  const meta = DAYS_META[currentWeek];
+  const strip = document.getElementById('day-strip');
+  strip.style.gridTemplateColumns = `repeat(${days.length},1fr)`;
+  strip.innerHTML = days.map(d => `
+    <div class="day-btn${d===currentDay?' active':''}" onclick="setDay('${d}')">
+      <div class="day-btn-label">${DAY_NAMES[d]}</div>
+      <div class="day-btn-name">${DAY_LABELS[d]}</div>
+      <div class="day-btn-date">${meta[d]}</div>
+      <span class="day-btn-badge ${DAY_BADGES[currentWeek][d]}">${DAY_BADGE_LABELS[currentWeek][d]}</span>
+    </div>`).join('');
+}
+
+function renderSession() {
+  const key = `${currentWeek}_${currentDay}`;
+  const s = SESSIONS[key];
+  if (!s) return;
+  const container = document.getElementById('session-container');
+  let blocksHTML = s.blocks.map((b,i) => {
+    let noteHTML = b.note ? `<div class="note-box">📌 ${b.note}</div>` : '';
+    return `<div class="block-card${i===0?' open':''}">
+      <div class="block-header" onclick="this.parentElement.classList.toggle('open')">
+        <div class="block-header-left">
+          <div class="block-num">${b.num}</div>
+          <div class="block-info"><h4>${b.title}</h4><p>${b.sub}</p></div>
+        </div>
+        <div class="block-right"><span class="type-tag ${b.tag}">${b.tagLabel}</span><span class="chevron">▼</span></div>
+      </div>
+      <div class="block-body">
+        <div class="block-goal">${b.goal}</div>
+        ${b.body}${noteHTML}
+      </div>
+    </div>`;
+  }).join('');
+
+  container.innerHTML = `
+    <div class="session-header-card">
+      <div class="session-icon-big ${s.iconCls}">${s.icon}</div>
+      <div class="session-title-block">
+        <h2>${s.title}</h2>
+        <p>${s.sub}</p>
+        <div class="session-stats">
+          <div class="stat-chip"><span>Dauer: </span><b>${s.dur}</b></div>
+          <div class="stat-chip"><span>Intensität: </span><b>${s.int}</b></div>
+          <div class="stat-chip"><span>Fokus: </span><b>${s.focus}</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="topup-note"><b>Einheit-Logik:</b> ${s.note}</div>
+    <div class="blocks">${blocksHTML}</div>`;
+}
+
+setWeek(1);
+</script>
+</body>
+</html>
