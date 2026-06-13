@@ -555,23 +555,24 @@ const SESSIONS = {
     ]
   },
   "2_di": {
-    icon:"⚡", iconCls:"si-speed", title:"SPEED — LANGE ACC. + TOP SPEED",
-    sub:"Vollständige Einheit · 23.06", dur:"45–50 min", int:"Maximal (100%)", focus:"30m-Sprints · Fliegende Sprints · Max Velocity",
-    note:"<b>Woche 2 Dienstag:</b> Echter Sprinttag. 100% Intensität. Fliegende Sprints entwickeln Max Velocity — der wichtigste Reiz für Top-Speed-Entwicklung. Pausen vollständig einhalten: 1:20 Verhältnis.",
+    icon:"⚡", iconCls:"si-speed", title:"SPEED — TOP SPEED + LANGE ACC.",
+    sub:"Vollständige Einheit · 23.06", dur:"45–50 min", int:"Maximal (100%)", focus:"Fliegende Sprints · 30m aus Stand · 5-10-5 Stop & Go",
+    note:"<b>Woche 2 Dienstag:</b> Echter Sprinttag. Reihenfolge: erst fliegende Sprints (Max Velocity frisch), dann Sprints aus dem Stand (Acceleration unter leichter Ermüdung). Block 4 selbständig durchführbar — kein Signal nötig.",
     blocks:[
       { num:"01", title:"Speed Warm-up", sub:"15 min vollständig", tag:"tt-mob", tagLabel:"Warm-Up",
         goal:"Vollständige neuromuskuläre Aktivierung. Letzter Build-up auf 95% bevor echte Sprints starten.",
         body: WARMUP_STANDARD },
-      { num:"02", title:"30m Sprint aus Stand", sub:"4 Wiederholungen · Pause 1:20", tag:"tt-speed", tagLabel:"Acc.",
-        goal:"Volle Beschleunigung bis 30m. Aus unterschiedlichen Startpositionen. Basis für fliegende Sprints.",
-        body: sprintParamsHTML("30m", "4×", "1:20", "100%") + `<div class="drills"><div class="drill d-speed"><div class="drill-name">Sprint 1–2: aus neutralem Stand</div><div class="drill-detail">Normaler Startmechanismus — Vorwärtslehne, Arm-Bein-Koordination</div></div><div class="drill d-speed"><div class="drill-name">Sprint 3–4: aus Bewegung oder aufdrehen</div><div class="drill-detail">Spielnäher — aus dem Joggen ins Maximum beschleunigen</div><div class="drill-cue">💬 30m = Übergangsphase von Acc zu Max Vel. Nicht abflachen in Meter 20–30.</div></div></div>` },
-      { num:"03", title:"Fliegende Sprints — Max Velocity", sub:"20m fliegend · aus 20m Anlauf · 4 Wdh.", tag:"tt-speed", tagLabel:"Max Vel.",
-        goal:"Höchstgeschwindigkeit entwickeln. Anlaufstrecke = volle Beschleunigung, dann Messzone 20m.",
-        body: sprintParamsHTML("20m fliegend", "4×", "1:20", "100%") + `<div class="drills"><div class="drill d-speed"><div class="drill-name">20m Anlauf → Messzone 20m fliegend</div><div class="drill-detail">Total 40m laufen · im Anlauf Geschwindigkeit aufbauen · in der Messzone alles geben</div><div class="drill-cue">💬 "Aufrechte Haltung in der Messzone. Knie hoch, Arm schnell, Fuss unter Hüfte."</div></div></div>`,
-        note:"Falls müde nach Bout 3: Bout 4 weglassen. 3 qualitative Bouts > 4 ermüdete." },
-      { num:"04", title:"Reaktive Antritte auf Signal", sub:"2× je Richtung · 3 Sets (15m)", tag:"tt-speed", tagLabel:"Reaktion",
-        goal:"Kognitive Schnelligkeit kombiniert mit physischer. Spielrealismus.",
-        body:`<div class="drills"><div class="drill d-speed"><div class="drill-name">3×2 je Richtung auf visuelles Signal</div><div class="drill-detail">Signal: Handbewegung oder Ball fallen lassen · Intensität: 100%</div><div class="drill-cue">💬 Letzter Block — mental frisch bleiben.</div></div></div>` }
+      { num:"02", title:"Fliegende Sprints — Max Velocity", sub:"20m Anlauf · 20m Messzone · 4 Wdh.", tag:"tt-speed", tagLabel:"Max Vel.",
+        goal:"Höchstgeschwindigkeit frisch ansteuern — ZNS noch nicht ermüdet. Anlauf = volle Beschleunigung, Messzone = alles geben.",
+        body: sprintParamsHTML("20m fliegend", "4×", "2–3 min", "100%") + `<div class="drills"><div class="drill d-speed"><div class="drill-name">20m Anlauf → Messzone 20m fliegend</div><div class="drill-detail">Total 40m laufen · im Anlauf flüssig beschleunigen · in der Messzone loslassen</div><div class="drill-cue">💬 "Aufrechte Haltung in der Messzone. Knie hoch, Arm schnell, Fuss unter Hüfte — nicht bremsen."</div></div></div>`,
+        note:"Frisch = qualitativ höchste Bouts. Falls Bout 4 klar schlechter als Bout 1 → stoppen. 3 saubere > 4 ermüdete." },
+      { num:"03", title:"30m Sprint aus Stand", sub:"4 Wiederholungen · Pause 1:20", tag:"tt-speed", tagLabel:"Acc.",
+        goal:"Volle Beschleunigung bis 30m unter leichter Vorermüdung der fliegenden Sprints — spielrealistische Sequenz.",
+        body: sprintParamsHTML("30m", "4×", "1:20", "100%") + `<div class="drills"><div class="drill d-speed"><div class="drill-name">Sprint 1–2: aus neutralem Stand</div><div class="drill-detail">Normaler Startmechanismus — Vorwärtslehne, Arm-Bein-Koordination</div></div><div class="drill d-speed"><div class="drill-name">Sprint 3–4: aus Bewegung / aufdrehen</div><div class="drill-detail">Spielnäher — aus dem Joggen ins Maximum beschleunigen</div><div class="drill-cue">💬 30m = Übergangsphase Acc → Max Vel. Nicht abflachen in Meter 20–30.</div></div></div>` },
+      { num:"04", title:"5-10-5 Stop & Go — selbständig", sub:"8 Wdh. · 25s Pause · kein Signal", tag:"tt-rsa", tagLabel:"5-10-5",
+        goal:"CoD-Kapazität selbständig trainierbar — kein Partner, kein Signal nötig. Eigenes Startsignal setzen.",
+        body: fivetenHTML("8 Wdh. (4× rechts, 4× links)", "25s aktiv") + `<div class="drills"><div class="drill d-rsa"><div class="drill-name">Aufbau: Startposition Mitte selbst definieren</div><div class="drill-detail">5m rechts → Vollstopp → 10m links → Vollstopp → 5m zurück Mitte · eigenes Startsignal (z.B. tief in die Knie → los)</div><div class="drill-cue">💬 "Kein Partner? Kein Problem. Stoppuhr läuft — du entscheidest wann du startest."</div></div><div class="drill d-rsa"><div class="drill-name">4× Startseite rechts · 4× Startseite links · abwechseln</div><div class="drill-detail">Pause 25s aktiv zwischen Wdh. · Intensität: 95–100% · Vollstopp am Wendepunkt</div><div class="drill-cue">💬 "Wende über Aussenbein — Masse bremsen, dann sofort explosiv raus."</div></div></div>`,
+        note:"Selbständig durchführbar: Hütchen setzen auf 5m und 10m — fertig. Kein Signal, kein Partner nötig." }
     ]
   },
   "2_mi": {
